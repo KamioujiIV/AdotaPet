@@ -26,6 +26,13 @@ const BRANDS = [
   ['master', 'Mastercard', /^(5[1-5]|2[2-7])/],
   ['visa', 'Visa', /^4/],
 ];
+const REPORT_TYPES = [
+  ['maus', 'Maus-tratos', 'front_hand'], ['abandono', 'Abandono', 'wrong_location'], ['preso', 'Preso ou acorrentado', 'link'],
+  ['fome', 'Sem água ou comida', 'water_drop'], ['ferido', 'Animal ferido', 'healing'], ['outro', 'Outro', 'more_horiz'],
+];
+const REPORT_SPECIES = ['Cachorro', 'Gato', 'Cavalo', 'Ave', 'Silvestre', 'Outro'];
+const REPORT_WHEN = ['Agora', 'Hoje', 'Esta semana', 'Há mais tempo'];
+const EMPTY_REPORT = { type: '', species: '', when: '', place: '', desc: '', anon: true, contact: '', step: 'form', proto: '' };
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const fmtKm = (d) => (d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1).replace('.', ',')} km`);
 const km = (a, b) => {
@@ -56,7 +63,7 @@ async function fetchNearby(pos) {
 
 class Component extends DCLogic {
   state = {
-    screen: 'adocao', petId: 'luna', requested: [], boxScale: 1, logged: true, menuOpen: false,
+    screen: 'adocao', petId: 'luna', requested: [], boxScale: 1, logged: false, menuOpen: false,
     ngoStatus: 'idle', ngos: [], place: '', locMsg: '', cityQuery: '', radius: MAX_KM,
     don: { ngo: 'geral', amount: 50, custom: '', method: 'pix', step: 'form' },
     card: { number: '', name: '', exp: '', cvv: '', inst: '1' },
@@ -67,6 +74,7 @@ class Component extends DCLogic {
       { ngo: 'Abrigo São Francisco', method: 'PIX', value: 50, date: '02/09/2026' },
       { ngo: 'Doação geral', method: 'Cartão', value: 100, date: '15/07/2026' },
     ],
+    rep: EMPTY_REPORT, reports: [],
     auth: 'login', signup: { name: '', email: '', pwd: '' },
     toast: '',
   };
@@ -83,6 +91,7 @@ class Component extends DCLogic {
 
   go = (screen, extra = {}) => { this.setState({ screen, menuOpen: false, ...extra }); window.scrollTo({ top: 0 }); };
   say = (toast) => { clearTimeout(this.toastT); this.setState({ toast }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600); };
+  setRep = (p) => this.setState((s) => ({ rep: { ...s.rep, ...p } }));
   setDon = (p) => this.setState((s) => ({ don: { ...s.don, ...p } }));
   copy = (text, key) => { navigator.clipboard?.writeText(text).catch(() => {}); this.setState({ copied: key }); setTimeout(() => this.setState({ copied: '' }), 1800); };
 
@@ -268,6 +277,17 @@ class Component extends DCLogic {
     const totalDonated = s.donations.reduce((a, x) => a + x.value, 0);
     const methodIcon = { PIX: 'qr_code_2', 'Cartão': 'credit_card', Boleto: 'receipt_long' };
 
+    // Denúncias
+    const rp = s.rep;
+    const chip = (on) => ({ bg: on ? '#f97316' : '#fff', color: on ? '#fff' : '#111', border: on ? '#f97316' : '#ddd' });
+    const repMissing = [
+      !rp.type && 'o tipo de situação',
+      rp.place.trim().length < 5 && 'o local',
+      rp.desc.trim().length < 20 && 'uma descrição (mín. 20 caracteres)',
+      !rp.anon && rp.contact.trim().length < 8 && 'um contato para retorno',
+    ].filter(Boolean);
+    const repTypeLabel = (id) => (REPORT_TYPES.find(([x]) => x === id) || [, 'Outro'])[1];
+
     const su = s.signup;
     const NAV = [['adocao', 'Adoção', 'pets'], ['denuncias', 'Denúncias', 'warning'], ['ongs', 'ONGs', 'location_on'], ['doacoes', 'Doações', 'volunteer_activism']];
     const onScreens = { adocao: ['adocao', 'pet'] };
@@ -283,7 +303,7 @@ class Component extends DCLogic {
       scrollToPets: () => { const el = document.getElementById('lista-pets'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: 'smooth' }); },
       navLinks: NAV.map(([id, label, icon]) => {
         const on = (onScreens[id] || [id]).includes(scr);
-        return { label, icon, go: id === 'denuncias' ? () => this.say('Denúncias continua como está no app') : () => this.go(id), bg: on ? '#f97316' : 'transparent', color: on ? '#fff' : '#475569' };
+        return { label, icon, go: () => this.go(id), bg: on ? '#f97316' : 'transparent', color: on ? '#fff' : '#475569' };
       }),
       goHome: () => this.go('adocao'), goPedidos: () => this.go('pedidos'), goPerfil: () => this.go('perfil'), goEditar: () => this.go('editar'), goOngs: () => this.go('ongs'),
       goLogin: () => this.go('login', { auth: 'login' }),
@@ -295,7 +315,7 @@ class Component extends DCLogic {
       boxScale: s.boxScale, boxBorder: scr === 'pedidos' ? '#f97316' : '#ececec',
       hasRequests: s.requested.length > 0, noRequests: s.requested.length === 0, requestCount: s.requested.length,
       initials, profile: s.profile,
-      isAdocao: scr === 'adocao', isPet: scr === 'pet', isPedidos: scr === 'pedidos', isOngs: scr === 'ongs', isDoacoes: scr === 'doacoes', isPerfil: scr === 'perfil', isEditar: scr === 'editar', isLogin: scr === 'login',
+      isAdocao: scr === 'adocao', isPet: scr === 'pet', isPedidos: scr === 'pedidos', isOngs: scr === 'ongs', isDoacoes: scr === 'doacoes', isPerfil: scr === 'perfil', isEditar: scr === 'editar', isLogin: scr === 'login', isDenuncias: scr === 'denuncias',
       pets, petCount: pets.length, pet, requestList,
       busy, locate: this.locate, searchCity: this.searchCity,
       cityQuery: s.cityQuery, onCity: (e) => this.setState({ cityQuery: e.target.value }), onCityKey: (e) => { if (e.key === 'Enter') this.searchCity(); },
@@ -351,6 +371,32 @@ class Component extends DCLogic {
       signup: su, cantSignup: !(su.name.trim() && /\S+@\S+\.\S+/.test(su.email) && su.pwd.length >= 6),
       doSignup: () => this.setState({ auth: 'sent' }),
       resend: () => this.say(`Link reenviado para ${su.email}`),
+      rep: rp, repIsForm: rp.step === 'form', repIsDone: rp.step === 'done',
+      repTypes: REPORT_TYPES.map(([id, label, icon]) => ({ label, icon, ...chip(rp.type === id), pick: () => this.setRep({ type: id }) })),
+      repSpecies: REPORT_SPECIES.map((label) => ({ label, ...chip(rp.species === label), pick: () => this.setRep({ species: rp.species === label ? '' : label }) })),
+      repWhen: REPORT_WHEN.map((label) => ({ label, ...chip(rp.when === label), pick: () => this.setRep({ when: rp.when === label ? '' : label }) })),
+      repDescCount: `${rp.desc.trim().length} caracteres`,
+      toggleAnon: () => this.setRep({ anon: !rp.anon, contact: rp.anon && s.logged && !rp.contact ? s.profile.phone : rp.contact }),
+      anonIcon: rp.anon ? 'check_box' : 'check_box_outline_blank', anonColor: rp.anon ? '#f97316' : '#94a3b8', notAnon: !rp.anon,
+      cantReport: repMissing.length > 0,
+      repHint: repMissing.length ? `Falta informar ${repMissing.join(', ').replace(/, ([^,]*)$/, ' e $1')}.` : 'Tudo pronto para enviar.',
+      repHintColor: repMissing.length ? '#64748b' : '#15803d',
+      sendReport: () => {
+        if (repMissing.length) return;
+        const proto = `DEN-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`;
+        this.setState((st) => ({
+          rep: { ...st.rep, step: 'done', proto },
+          reports: [{ proto, type: repTypeLabel(rp.type), species: rp.species, place: rp.place.trim(), date: today(), anon: rp.anon }, ...st.reports],
+        }));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+      newReport: () => this.setState({ rep: EMPTY_REPORT }),
+      copyProto: () => this.copy(rp.proto, 'proto'), protoCopyLabel: s.copied === 'proto' ? 'Copiado' : 'Copiar',
+      repDoneText: rp.anon
+        ? 'Sua denúncia foi registrada de forma anônima. Guarde o protocolo para acompanhar o caso.'
+        : 'Sua denúncia foi registrada. Uma ONG parceira pode entrar em contato pelo contato informado.',
+      hasReports: s.reports.length > 0,
+      reportList: s.reports.map((x) => ({ ...x, sub: [x.species, x.place].filter(Boolean).join(' · '), who: x.anon ? 'Anônima' : 'Identificada' })),
       hasToast: !!s.toast, toast: s.toast,
       on: {
         cardNumber: this.onInput('card.number', (v) => {
@@ -363,6 +409,7 @@ class Component extends DCLogic {
         cardInst: this.onInput('card.inst'),
         name: this.onInput('draft.name'), phone: this.onInput('draft.phone'), email: this.onInput('draft.email'), city: this.onInput('draft.city'),
         pwdCur: this.onInput('pwd.cur'), pwdNext: this.onInput('pwd.next'), pwdConf: this.onInput('pwd.conf'),
+        repPlace: this.onInput('rep.place'), repDesc: this.onInput('rep.desc'), repContact: this.onInput('rep.contact'),
         suName: this.onInput('signup.name'), suEmail: this.onInput('signup.email'), suPwd: this.onInput('signup.pwd'),
       },
     };
