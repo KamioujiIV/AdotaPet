@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Painel da ONG — AdotaPet</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="AdotaPet, voltar ao site"><span class="material-symbols-outlined" aria-hidden="true">favorite</span>AdotaPet</a>
+  <span class="tag accent">Painel da ONG</span>
+  <div class="spacer"></div>
+  <div id="who" class="who" hidden>
+    <span id="who-name"></span>
+    <button type="button" id="logout" class="btn ghost sm">Sair</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- LOGIN -->
+  <section id="login-view" class="card narrow" hidden>
+    <h2 class="h1">Entrar como ONG</h2>
+    <p class="muted">Use o e-mail e a senha cadastrados. O acesso é liberado depois da aprovação do administrador.</p>
+    <form id="login-form" novalidate>
+      <label>E-mail<input type="email" name="email" autocomplete="username" spellcheck="false" required></label>
+      <label>Senha
+        <span class="pwd-wrap">
+          <input type="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+        </span>
+      </label>
+      <a href="#esqueci" id="ong-forgot" class="forgot">Esqueci minha senha</a>
+      <p class="error" role="alert" hidden></p>
+      <button type="submit" class="btn accent full">Entrar</button>
+    </form>
+    <p class="muted small">Ainda não tem cadastro? <a href="/">Cadastre sua ONG no site</a> (Entrar → Cadastrar → Sou uma ONG).</p>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="panel-view" hidden>
+    <div class="head">
+      <div>
+        <h1 id="ngo-title">Painel da ONG</h1>
+        <p class="muted">Gerencie seus pets, denúncias, pedidos de adoção e doações.</p>
+      </div>
+    </div>
+
+    <div class="stats" id="stats" aria-live="polite">
+      <div class="stat"><span class="stat-value" data-stat="petsAvailable">–</span><span class="stat-label">pets para adoção</span></div>
+      <div class="stat"><span class="stat-value" data-stat="requestsPending">–</span><span class="stat-label">pedidos de adoção pendentes</span></div>
+      <div class="stat"><span class="stat-value" data-stat="reportsPending">–</span><span class="stat-label">denúncias pendentes</span></div>
+      <div class="stat"><span class="stat-value" data-stat="donationsCents">–</span><span class="stat-label">recebidos em doações</span></div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Seções do painel">
+      <button type="button" role="tab" data-tab="pets" aria-selected="true">Pets</button>
+      <button type="button" role="tab" data-tab="pedidos" aria-selected="false">Pedidos de adoção <span class="count" data-count="pedidos">0</span></button>
+      <button type="button" role="tab" data-tab="denuncias" aria-selected="false">Denúncias <span class="count" data-count="denuncias">0</span></button>
+      <button type="button" role="tab" data-tab="doacoes" aria-selected="false">Doações</button>
+    </div>
+
+    <!-- PETS -->
+    <div data-panel="pets">
+      <div class="row between">
+        <h2>Seus pets</h2>
+        <button type="button" class="btn accent" id="new-pet"><span class="material-symbols-outlined" aria-hidden="true">add</span>Cadastrar pet</button>
+      </div>
+      <div id="pets-list" class="pet-grid"></div>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div data-panel="pedidos" hidden>
+      <div class="filters" role="group" aria-label="Filtrar pedidos">
+        <button type="button" data-filter="pending" aria-pressed="true">Pendentes</button>
+        <button type="button" data-filter="approved" aria-pressed="false">Aprovados</button>
+        <button type="button" data-filter="rejected" aria-pressed="false">Recusados</button>
+        <button type="button" data-filter="withdrawn" aria-pressed="false">Desistências</button>
+      </div>
+      <div id="requests-list" class="list"></div>
+    </div>
+
+    <!-- DENÚNCIAS -->
+    <div data-panel="denuncias" hidden>
+      <div class="filters" role="group" aria-label="Filtrar denúncias">
+        <button type="button" data-filter="pending" aria-pressed="true">Pendentes</button>
+        <button type="button" data-filter="accepted" aria-pressed="false">Aceitas</button>
+        <button type="button" data-filter="rejected" aria-pressed="false">Recusadas</button>
+      </div>
+      <div id="reports-list" class="list"></div>
+    </div>
+
+    <!-- DOAÇÕES -->
+    <div data-panel="doacoes" hidden>
+      <div class="stats">
+        <div class="stat big"><span class="stat-value" id="don-total">–</span><span class="stat-label">total recebido</span></div>
+        <div class="stat"><span class="stat-value" id="don-month">–</span><span class="stat-label">neste mês</span></div>
+        <div class="stat"><span class="stat-value" id="don-count">–</span><span class="stat-label">doações confirmadas</span></div>
+        <div class="stat"><span class="stat-value" id="don-avg">–</span><span class="stat-label">doação média</span></div>
+      </div>
+      <p class="note" id="don-pending" hidden></p>
+      <div class="grid2">
+        <div class="card">
+          <h2>Últimos 6 meses</h2>
+          <div id="don-chart" class="bars" role="img"></div>
+        </div>
+        <div class="card">
+          <h2>Por forma de pagamento</h2>
+          <ul id="don-methods" class="plain"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Histórico</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Data</th><th scope="col">Doador</th><th scope="col">Forma</th><th scope="col">Status</th><th scope="col" class="num">Valor</th></tr></thead>
+            <tbody id="don-rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Formulário de pet -->
+<dialog id="pet-dialog" aria-labelledby="pet-title">
+  <form id="pet-form" novalidate>
+    <h2 id="pet-title">Cadastrar pet</h2>
+    <div class="photo-pick">
+      <img id="pet-preview" alt="" width="96" height="96" hidden>
+      <label class="btn ghost">Escolher foto<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="sr-only"></label>
+      <span class="note small" id="photo-hint">JPG, PNG ou WEBP. A foto é reduzida automaticamente.</span>
+    </div>
+    <div class="grid2 tight">
+      <label>Nome<input name="name" maxlength="60" autocomplete="off" required></label>
+      <label>Espécie
+        <select name="species" required><option value="">Escolha…</option><option>Cachorro</option><option>Gato</option><option>Coelho</option><option>Ave</option><option>Outro</option></select>
+      </label>
+      <label>Raça<input name="breed" maxlength="80" autocomplete="off" placeholder="Ex: SRD…"></label>
+      <label>Idade (meses)<input name="ageMonths" type="number" inputmode="numeric" min="0" max="360" required></label>
+      <label>Sexo
+        <select name="sex" required><option value="">Escolha…</option><option>Macho</option><option>Fêmea</option></select>
+      </label>
+      <label>Porte
+        <select name="size" required><option value="">Escolha…</option><option>Pequeno</option><option>Médio</option><option>Grande</option></select>
+      </label>
+    </div>
+    <label>Sobre o pet<textarea name="description" rows="3" maxlength="1200" placeholder="Temperamento, cuidados, história…"></textarea></label>
+    <fieldset class="checks">
+      <legend>Saúde</legend>
+      <label class="check"><input type="checkbox" name="vaccinated">Vacinado</label>
+      <label class="check"><input type="checkbox" name="neutered">Castrado</label>
+      <label class="check"><input type="checkbox" name="dewormed">Vermifugado</label>
+    </fieldset>
+    <label>Situação
+      <select name="status"><option value="available">Disponível para adoção</option><option value="adopted">Adotado</option><option value="hidden">Oculto (não aparece no site)</option></select>
+    </label>
+    <p class="error" role="alert" hidden></p>
+    <div class="row end">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn accent">Salvar pet</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Motivo / observação ao aprovar ou recusar -->
+<dialog id="note-dialog" aria-labelledby="note-title">
+  <form id="note-form" novalidate>
+    <h2 id="note-title"></h2>
+    <p class="muted small" id="note-help"></p>
+    <label><span id="note-label">Observação (opcional)</span><textarea name="note" rows="4" maxlength="400"></textarea></label>
+    <div class="row end">
+      <button type="button" class="btn ghost" data-close>Cancelar</button>
+      <button type="submit" class="btn" id="note-submit"></button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/ong.js"></script>
+</body>
+</html>
+<dialog id="forgot-dialog" aria-labelledby="forgot-title">
+  <form id="forgot-form" novalidate>
+    <h2 id="forgot-title">Recuperar senha da ONG</h2>
+    <p class="muted small">Informe o e-mail cadastrado da sua ONG. Enviaremos um link para criar uma nova senha.</p>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <p class="error" role="alert" hidden></p>
+    <p class="note" id="forgot-ok" hidden></p>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="forgot-cancel">Fechar</button>
+      <button type="submit" class="btn accent">Enviar link</button>
+    </div>
+  </form>
+</dialog>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Administração — AdotaPet</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="AdotaPet, voltar ao site"><span class="material-symbols-outlined" aria-hidden="true">favorite</span>AdotaPet</a>
+  <span class="tag">Administração</span>
+  <div class="spacer"></div>
+  <div id="who" class="who" hidden>
+    <span id="who-name"></span>
+    <button type="button" id="logout" class="btn ghost sm">Sair</button>
+  </div>
+</header>
+
+<main id="conteudo">
+  <!-- LOGIN -->
+  <section id="login-view" class="card narrow" hidden>
+    <h2 class="h1">Entrar como administrador</h2>
+    <p class="muted">Acesso restrito à equipe que aprova o cadastro das ONGs.</p>
+    <form id="login-form" novalidate>
+      <label>E-mail<input type="email" name="email" autocomplete="username" spellcheck="false" required></label>
+      <label>Senha
+        <span class="pwd-wrap">
+          <input type="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+        </span>
+      </label>
+      <a href="#esqueci" id="admin-forgot" class="forgot">Esqueci minha senha</a>
+      <p class="error" role="alert" hidden></p>
+      <button type="submit" class="btn accent full">Entrar</button>
+    </form>
+    <p class="muted small">Ainda não há administrador? Crie o primeiro no terminal com <code>npm run criar-admin</code>.</p>
+  </section>
+
+  <!-- PAINEL -->
+  <section id="panel-view" hidden>
+    <div class="head">
+      <div>
+        <h1>Solicitações de ONGs</h1>
+        <p class="muted">Confira os dados e libere as ONGs. A ONG recebe um e-mail com o resultado.</p>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Filtrar solicitações">
+      <button type="button" role="tab" data-filter="pending" aria-selected="true">Pendentes <span class="count" data-count="pending">0</span></button>
+      <button type="button" role="tab" data-filter="approved" aria-selected="false">Aprovadas <span class="count" data-count="approved">0</span></button>
+      <button type="button" role="tab" data-filter="rejected" aria-selected="false">Recusadas <span class="count" data-count="rejected">0</span></button>
+      <button type="button" role="tab" data-filter="admins" aria-selected="false">Administradores</button>
+    </div>
+
+    <div id="list" class="list" aria-live="polite"></div>
+
+    <div id="admins" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Cadastrar administrador</h2>
+          <p class="muted small">O novo administrador poderá aprovar e recusar ONGs.</p>
+          <form id="admin-form" novalidate>
+            <label>Nome<input name="name" autocomplete="off" required></label>
+            <label>E-mail<input type="email" name="email" autocomplete="off" spellcheck="false" required></label>
+            <label>Senha inicial
+              <span class="pwd-wrap">
+                <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required>
+                <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+              </span>
+            </label>
+            <p class="error" role="alert" hidden></p>
+            <button type="submit" class="btn primary full">Cadastrar administrador</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Administradores</h2>
+          <ul id="admin-list" class="plain"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog id="reject-dialog" aria-labelledby="reject-title">
+  <form method="dialog" id="reject-form">
+    <h2 id="reject-title">Recusar cadastro</h2>
+    <p class="muted small" id="reject-help">O motivo vai no e-mail para a ONG, para ela poder corrigir e enviar de novo.</p>
+    <label>Motivo (opcional)<textarea name="reason" rows="4" maxlength="400" placeholder="Ex: não conseguimos confirmar os dados…"></textarea></label>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="reject-cancel">Cancelar</button>
+      <button type="submit" class="btn danger" id="reject-submit">Recusar e avisar a ONG</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="forgot-dialog" aria-labelledby="forgot-title">
+  <form id="forgot-form" novalidate>
+    <h2 id="forgot-title">Recuperar senha de administrador</h2>
+    <p class="muted small">Informe seu e-mail cadastrado. Enviaremos um link para você criar uma nova senha.</p>
+    <label>E-mail<input type="email" name="email" autocomplete="email" required></label>
+    <p class="error" role="alert" hidden></p>
+    <p class="note" id="forgot-ok" hidden></p>
+    <div class="row end">
+      <button type="button" class="btn ghost" id="forgot-cancel">Fechar</button>
+      <button type="submit" class="btn accent">Enviar link</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
