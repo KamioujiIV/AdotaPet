@@ -375,11 +375,16 @@ $('#login-form').addEventListener('submit', async (e) => {
   btn.disabled = true; btn.textContent = 'Entrando…'; showError(form, '');
   try {
     const { ngo, notNgo } = await api('/login', { body: data });
-    if (notNgo) throw new Error('Não encontramos uma ONG com este e-mail.');
+    // notNgo cobre e-mail sem ONG e senha da conta pessoal; a mensagem não diz qual, para não revelar se o e-mail tem ONG.
+    if (notNgo) {
+      showError(form, 'Este e-mail e esta senha não são de uma ONG aprovada. Se a conta for pessoal, entre pela ');
+      $('.error', form).append(el('a', { href: '/' }, 'página inicial'), '. Se for da sua ONG, confira a senha.');
+      return;
+    }
     form.reset();
     showPanel(ngo);
   } catch (err) {
-    showError(form, err.message === 'not_ngo' ? 'Não encontramos uma ONG com este e-mail.' : err.message);
+    showError(form, err.message);
   } finally { btn.disabled = false; btn.textContent = 'Entrar'; }
 });
 

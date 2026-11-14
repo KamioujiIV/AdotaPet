@@ -197,7 +197,7 @@ class Component extends DCLogic {
     profile: { name: '', email: '', phone: '', city: '' },
     draft: null, pwd: { cur: '', next: '', conf: '' }, profileBusy: false, pwdBusy: false,
     donations: [], history: { requests: [], donations: [], reports: [] },
-    rep: EMPTY_REPORT, reports: [], remotePets: [], adoptionIds: {}, repBusy: false, donBusy: false,
+    rep: EMPTY_REPORT, reports: [], remotePets: [], adoptionIds: {}, repBusy: false, repError: '', donBusy: false,
     adoptAsk: null, adoptMsg: '', quit: null, quitReason: '', quitDetails: '', quitBusy: false,
     auth: 'login', signup: { name: '', email: '', pwd: '', phone: '', city: '', address: '', cnpj: '' }, authBusy: false, authError: '', showSuPwd: false, forgotEmail: '', forgotMsg: '', forgotBusy: false,
     toast: '',
@@ -217,7 +217,7 @@ class Component extends DCLogic {
 
   go = (screen, extra = {}) => { this.setState({ screen, menuOpen: false, ...extra }); window.scrollTo({ top: 0 }); };
   say = (toast) => { clearTimeout(this.toastT); this.setState({ toast }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600); };
-  setRep = (p) => this.setState((s) => ({ rep: { ...s.rep, ...p } }));
+  setRep = (p) => this.setState((s) => ({ rep: { ...s.rep, ...p }, repError: '' }));
   setDon = (p) => this.setState((s) => ({ don: { ...s.don, ...p } }));
   copy = (text, key) => { navigator.clipboard?.writeText(text).catch(() => {}); this.setState({ copied: key }); setTimeout(() => this.setState({ copied: '' }), 1800); };
 
@@ -389,6 +389,8 @@ class Component extends DCLogic {
     const [k, f] = path.split('.');
     this.setState((s) => ({ [k]: { ...(s[k] || s.profile), [f]: v } }));
   };
+  // Mexer no formulário da denúncia apaga o erro do último envio.
+  repInput = (path, fmt) => (e) => { this.onInput(path, fmt)(e); this.setState({ repError: '' }); };
 
   renderVals() {
     const s = this.state;
@@ -740,17 +742,19 @@ class Component extends DCLogic {
       repHintColor: repMissing.length ? '#64748b' : '#15803d',
       sendReport: async () => {
         if (repMissing.length || s.repBusy) return;
-        this.setState({ repBusy: true });
+        this.setState({ repBusy: true, repError: '' });
         let proto, ngoName = null;
         try {
           ({ protocol: proto, ngoName } = await postJson('/api/denuncias', {
             type: rp.type, species: rp.species, when: rp.when, place: rp.place, description: rp.desc, anonymous: rp.anon, contact: rp.contact,
           }));
         } catch (err) {
-          // Sem servidor (site aberto como arquivo) a denúncia fica só nesta tela.
-          if (err.status) { this.setState({ repBusy: false }); this.say(err.message); return; }
-          proto = `DEN-${new Date().getFullYear()}-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`;
+          // Sem err.status = falha de rede: a denúncia não chegou ao servidor.
+          this.setState({ repBusy: false, repError: err.status ? err.message : 'Sua denúncia não foi enviada: não conseguimos falar com o servidor. Confira sua conexão e tente de novo.' });
+          return;
         }
+        // 2xx sem protocolo (ex.: portal de Wi-Fi devolvendo HTML): não dá para confirmar o registro.
+        if (!proto) { this.setState({ repBusy: false, repError: 'Não conseguimos confirmar o envio da sua denúncia. Confira sua conexão e tente de novo.' }); return; }
         this.setState((st) => ({
           repBusy: false,
           rep: { ...st.rep, step: 'done', proto, ngoName },
@@ -759,7 +763,8 @@ class Component extends DCLogic {
         window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (s.logged) this.loadHistory();
       },
-      newReport: () => this.setState({ rep: EMPTY_REPORT }),
+      newReport: () => this.setState({ rep: EMPTY_REPORT, repError: '' }),
+      hasRepError: !!s.repError, repError: s.repError,
       copyProto: () => this.copy(rp.proto, 'proto'), protoCopyLabel: s.copied === 'proto' ? 'Copiado' : 'Copiar',
       repDoneText: `${rp.anon ? 'Sua denúncia foi registrada de forma anônima.' : 'Sua denúncia foi registrada.'} ${rp.ngoName ? `Ela foi encaminhada para a ONG ${rp.ngoName}, que vai analisar o caso.` : 'Ela será analisada por uma ONG parceira.'} Guarde o protocolo para acompanhar.`,
       sendReportLabel: s.repBusy ? 'Enviando…' : 'Enviar denúncia',
@@ -815,7 +820,7 @@ class Component extends DCLogic {
         cardInst: this.onInput('card.inst'),
         name: this.onInput('draft.name'), phone: this.onInput('draft.phone', maskPhone), email: this.onInput('draft.email'), city: this.onInput('draft.city'),
         pwdCur: this.onInput('pwd.cur'), pwdNext: this.onInput('pwd.next'), pwdConf: this.onInput('pwd.conf'),
-        repPlace: this.onInput('rep.place'), repDesc: this.onInput('rep.desc'), repContact: this.onInput('rep.contact', maskContact),
+        repPlace: this.repInput('rep.place'), repDesc: this.repInput('rep.desc'), repContact: this.repInput('rep.contact', maskContact),
         suName: this.onInput('signup.name'), suEmail: this.onInput('signup.email'), suPwd: this.onInput('signup.pwd'),
         suPhone: this.onInput('signup.phone', maskPhone), suCity: this.onInput('signup.city'), suAddress: this.onInput('signup.address'),
         suCnpj: this.onInput('signup.cnpj', (v) => v.replace(/\D/g, '').slice(0, 14).replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2')),

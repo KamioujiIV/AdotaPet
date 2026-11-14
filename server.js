@@ -103,12 +103,16 @@ app.get('/api/abrigos', async (req, res) => {
 
 // Fotos enviadas pelas ONGs quando o Supabase não está configurado.
 app.use('/uploads', express.static(LOCAL_DIR, { maxAge: '30d', fallthrough: false }));
+app.use('/api', (req, res) => res.status(404).json({ error: 'Rota não encontrada.' }));
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Dados inválidos.' });
   if (err.type === 'entity.too.large') return res.status(413).json({ error: 'Arquivo grande demais. Envie uma foto de até 2 MB.' });
-  if (err.status === 404 || err.statusCode === 404) return res.status(404).end();
+  // 4xx que o Express já marcou (arquivo fora da pasta, URL malformada): não é falha do servidor.
+  const status = err.status || err.statusCode;
+  if (status === 404) return res.status(404).end();
+  if (status >= 400 && status < 500) return res.status(status).json({ error: 'Requisição inválida.' });
   console.error('[erro]', err);
   // Tabela ou coluna que não existe: o schema.sql novo ainda não foi aplicado no Supabase.
   if (/PGRST20[45]|42P01|42703|schema\.sql/.test(String(err.message))) {
@@ -144,5 +148,8 @@ app.listen(PORT, () => {
     console.log('E-mails: SMTP não configurado, salvos em data/emails/ para teste');
   }
   checkSchema();
+  if (store.kind === 'supabase' && !(process.env.SITE_URL || '').trim()) {
+    console.error(`\n*** SITE_URL não definido: os links dos e-mails (redefinir senha, painéis) vão apontar para http://localhost:${PORT}.\n*** Defina SITE_URL com o endereço público do site (ex.: SITE_URL=https://seu-dominio.com.br) e reinicie o servidor.\n`);
+  }
   console.log(store.kind === 'supabase' ? 'Banco de dados: Supabase' : 'Banco de dados: arquivo data/db.json (defina SUPABASE_URL e SUPABASE_SECRET_KEY no .env para usar o Supabase)');
 });

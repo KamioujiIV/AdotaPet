@@ -113,6 +113,7 @@ $('#reset-form').addEventListener('submit', async (e) => {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error);
+    if (data.login) $('#login-link').href = data.login;
     $('#form-view').hidden = true;
     $('#done-view').hidden = false;
   } catch (e2) {

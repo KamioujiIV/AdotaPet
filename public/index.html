@@ -684,6 +684,9 @@
               </sc-if>
             </div>
 
+            <sc-if value="{{ hasRepError }}" hint-placeholder-val="{{ false }}">
+              <p role="alert" style="margin:0;padding:10px 12px;border-radius:12px;background:#fef3f2;color:#b42318;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:flex-start"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px">error</span>{{ repError }}</p>
+            </sc-if>
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #ececec;padding-top:18px">
               <span style="font-size:13px;color:{{ repHintColor }};max-width:480px">{{ repHint }}</span>
               <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Button" variant="accent" icon="send" disabled="{{ cantReport }}" sc-camel-on-click="{{ sendReport }}" hint-size="180px,48px">{{ sendReportLabel }}</x-import>
