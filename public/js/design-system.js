@@ -230,6 +230,9 @@ function Input({
   ...rest
 }) {
   const [focus, setFocus] = React.useState(false);
+  const [showPwd, setShowPwd] = React.useState(false);
+  const isPwd = rest.type === "password";
+  const actualType = isPwd ? (showPwd ? "text" : "password") : rest.type;
   const field = /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -254,6 +257,7 @@ function Input({
     onBlur: () => setFocus(false),
     style: {
       flex: 1,
+      minWidth: 0,
       border: "none",
       outline: "none",
       background: "transparent",
@@ -261,7 +265,32 @@ function Input({
       fontSize: 14,
       color: "var(--text-strong)"
     }
-  }, rest)));
+  }, rest, {
+    type: actualType
+  })), isPwd ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    onClick: () => setShowPwd(s => !s),
+    "aria-label": showPwd ? "Ocultar senha" : "Mostrar senha",
+    style: {
+      border: "none",
+      background: "none",
+      padding: 0,
+      width: 32,
+      height: 32,
+      flex: "none",
+      cursor: "pointer",
+      color: "var(--text-muted)",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center"
+    }
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "material-symbols-outlined",
+    "aria-hidden": "true",
+    style: {
+      fontSize: 20
+    }
+  }, showPwd ? "visibility_off" : "visibility")) : null);
   if (!label) return field;
   return /*#__PURE__*/React.createElement("label", {
     style: {

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Criar nova senha — AdotaPet</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+<header class="top">
+  <a class="brand" href="/" aria-label="AdotaPet, voltar ao site"><span class="material-symbols-outlined" aria-hidden="true">favorite</span>AdotaPet</a>
+  <span class="tag">Segurança</span>
+</header>
+
+<main id="conteudo">
+  <section class="card narrow" id="card">
+    <div id="loading" class="muted">Conferindo o link…</div>
+
+    <div id="invalid" hidden>
+      <h2 class="h1">Link indisponível</h2>
+      <p class="muted" id="invalid-msg">Este link expirou ou já foi usado.</p>
+      <a href="/" class="btn accent full" id="invalid-link">Voltar para o site</a>
+    </div>
+
+    <div id="form-view" hidden>
+      <h1>Criar nova senha</h1>
+      <p class="muted">Para a conta <strong id="account-email"></strong>.</p>
+      <form id="reset-form" novalidate>
+        <label>Nova senha
+          <span class="pwd-wrap">
+            <input type="password" name="password" autocomplete="new-password" required>
+            <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+          </span>
+        </label>
+        <label>Confirmar nova senha
+          <span class="pwd-wrap">
+            <input type="password" name="confirm" autocomplete="new-password" required>
+            <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+          </span>
+        </label>
+        <p class="error" role="alert" hidden></p>
+        <button type="submit" class="btn accent full">Salvar nova senha</button>
+      </form>
+    </div>
+
+    <div id="done-view" hidden>
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:56px;color:var(--ok)">check_circle</span>
+        <h2 class="h1">Senha atualizada!</h2>
+        <p class="muted">Você já pode entrar com a sua nova senha.</p>
+        <a href="/" class="btn accent full" id="login-link">Ir para o login</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const token = new URLSearchParams(location.search).get('token') || '';
+let minLen = 6;
+
+document.querySelectorAll('.pwd-eye').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const input = btn.closest('.pwd-wrap').querySelector('input');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.setAttribute('aria-label', show ? 'Ocultar senha' : 'Mostrar senha');
+    btn.querySelector('.material-symbols-outlined').textContent = show ? 'visibility_off' : 'visibility';
+  });
+});
+
+(async () => {
+  if (!token) { showInvalid('Nenhum código de recuperação foi informado.'); return; }
+  try {
+    const res = await fetch(`/api/senha/token/${encodeURIComponent(token)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    minLen = data.minLength;
+    $('#account-email').textContent = data.email;
+    $('#login-link').href = data.kind === 'admin' ? '/admin.html' : '/ong.html';
+    $('#form-view [name=password]').placeholder = `Mínimo de ${minLen} caracteres`;
+    $('#loading').hidden = true;
+    $('#form-view').hidden = false;
+    $('#form-view [name=password]').focus();
+  } catch (err) {
+    showInvalid(err.message);
+  }
+})();
+
+function showInvalid(msg) {
+  $('#loading').hidden = true;
+  $('#invalid-msg').textContent = msg;
+  $('#invalid').hidden = false;
+}
+
+$('#reset-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget, btn = $('button[type=submit]', form), err = $('.error', form);
+  const pwd = form.password.value, conf = form.confirm.value;
+  if (pwd.length < minLen) { err.textContent = `A senha precisa ter pelo menos ${minLen} caracteres.`; err.hidden = false; return; }
+  if (pwd !== conf) { err.textContent = 'As duas senhas não são iguais.'; err.hidden = false; return; }
+  err.hidden = true; btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    const res = await fetch('/api/senha/redefinir', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token, password: pwd }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error);
+    if (data.login) $('#login-link').href = data.login;
+    $('#form-view').hidden = true;
+    $('#done-view').hidden = false;
+  } catch (e2) {
+    err.textContent = e2.message; err.hidden = false;
+    btn.disabled = false; btn.textContent = 'Salvar nova senha';
+  }
+});
+</script>
+</body>
+</html>
