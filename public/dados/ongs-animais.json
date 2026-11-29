@@ -1,0 +1,1734 @@
+{
+  "titulo": "ONGs de Animais do Brasil — Dataset Único",
+  "descricao": "Compilação final e deduplicada de todas as ONGs de proteção/conservação animal do dataset do projeto (recorte temático \"animais\").",
+  "gerado_em": "2026-11-18",
+  "total": 88,
+  "por_regiao": {
+    "Centro-Oeste": 5,
+    "Nordeste": 60,
+    "Sudeste": 12,
+    "Norte": 3,
+    "Sul": 8
+  },
+  "por_estado": {
+    "DF": 1,
+    "MS": 3,
+    "MT": 1,
+    "AL": 4,
+    "BA": 13,
+    "SP": 7,
+    "CE": 11,
+    "MA": 4,
+    "PB": 6,
+    "PE": 8,
+    "PI": 3,
+    "RN": 5,
+    "SE": 6,
+    "AM": 2,
+    "TO": 1,
+    "RJ": 5,
+    "PR": 1,
+    "RS": 3,
+    "SC": 4
+  },
+  "fontes_de_dados": "ongs_animais.json (tag animais) + websearch por região + animais_nordeste.json + ongs_brasil.json (candidatas temáticas), deduplicadas por nome+UF e site.",
+  "schema_campos": "regiao, nome, sigla, estado, cidade, areas_atuacao[], site, cnpj, fundacao_ano, descricao, fontes[]",
+  "ongs": [
+    {
+      "nome": "ProAnima",
+      "sigla": null,
+      "estado": "DF",
+      "cidade": "Brasília",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://proanima.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Ativismo, politica publica, educacao e protecao animal",
+      "fontes": [
+        "proanima.org.br",
+        "https://brasilapi.com.br/api/cnpj/v1/05992115000123",
+        "https://proanima.org.br/index.php/institucional",
+        "https://receitaws.com.br/v1/cnpj/05992115000123"
+      ],
+      "regiao": "Centro-Oeste"
+    },
+    {
+      "nome": "APAC - Associação de Proteção Animal de Caarapó",
+      "sigla": null,
+      "estado": "MS",
+      "cidade": "Caarapó",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "A APAC (Associação de Proteção Animal de Caarapó) é uma organização de proteção animal sediada em Caarapó, no Mato Grosso do Sul. Seu campo de atuação registrado é a causa animal.",
+      "fontes": [
+        "https://www.instagram.com/apac.caarapo/",
+        "https://brasilapi.com.br/api/cnpj/v1/24154738000171"
+      ],
+      "regiao": "Centro-Oeste"
+    },
+    {
+      "nome": "Instituto Arara Azul",
+      "sigla": null,
+      "estado": "MS",
+      "cidade": "Campo Grande",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://institutoararaazul.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Conservação da arara-azul-no-norte e habitats",
+      "fontes": [
+        "institutoararaazul.org.br"
+      ],
+      "regiao": "Centro-Oeste"
+    },
+    {
+      "nome": "Refúgio dos Bichos",
+      "sigla": null,
+      "estado": "MS",
+      "cidade": "Dourados",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "O Refúgio dos Bichos — razão social Associação Protetora dos Animais Refúgio dos Bichos, CNPJ 20.845.276/0001-88 — é uma entidade de proteção animal sediada em Dourados, no Mato Grosso do Sul, fundada em 23 de julho de 2014 e com cadastro ativo. Em notícia de 16 de agosto de 2023, a Prefeitura de Dourados registrou que a entidade atuava na cidade há dez anos e tinha, então, aproximadamente 40 animais sob seus cuidados, em campanha com apoio da prefeitura para ampliar os lares temporários para animais resgatados. Não foi localizado site institucional próprio da organização.",
+      "fontes": [
+        "https://portal.dourados.ms.gov.br/index.php/associacao-refugio-dos-bichos-abre-cadastro-para-lar-temporario/",
+        "https://brasilapi.com.br/api/cnpj/v1/20845276000188"
+      ],
+      "regiao": "Centro-Oeste"
+    },
+    {
+      "nome": "Santuário Elefantes Brasil",
+      "sigla": null,
+      "estado": "MT",
+      "cidade": "Chapada dos Guimarães",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://elefantesbrasil.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Ajudar elefantes cativos na América do Sul em situação de risco",
+      "fontes": [
+        "elefantesbrasil.org.br"
+      ],
+      "regiao": "Centro-Oeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "AHPAR - Associação Humanitária de Proteção aos Animais de Rua",
+      "sigla": "AHPAR",
+      "estado": "AL",
+      "cidade": "Arapiraca",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2008,
+      "descricao": "Associação de Arapiraca (AL) ativa desde 2008 que cuida de animais abandonados e busca lares responsáveis na região.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/al",
+        "https://www.pet-searchers.com/ongs-al"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Grupo Pata Amada",
+      "sigla": null,
+      "estado": "AL",
+      "cidade": "Maceió",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal",
+        "meio_ambiente"
+      ],
+      "site": "https://grupopataamada.ong.br/",
+      "cnpj": "23.871.428/0001-05",
+      "fundacao_ano": 2015,
+      "descricao": "ONG de Maceió formalizada em 2015 (a partir do Lar Temporário São Francisco de Assis, de 2013) que combate o abandono, castra, resgata e promove adoção responsável e educação ambiental.",
+      "fontes": [
+        "https://grupopataamada.ong.br/",
+        "https://www.pet-searchers.com/ongs-al",
+        "https://brasilapi.com.br/api/cnpj/v1/23871428000105"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Grupo Vida Animal",
+      "sigla": null,
+      "estado": "AL",
+      "cidade": "Maceió",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Projeto de Maceió que atua com resgates, castrações, atendimentos veterinários e adoção responsável de cães e gatos.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/al",
+        "https://www.pet-searchers.com/ongs-al"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Projeto Acolher",
+      "sigla": null,
+      "estado": "AL",
+      "cidade": "Maceió",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2006,
+      "descricao": "Abrigo alagoano com quase 20 anos de atuação no resgate de cães e gatos abandonados em Maceió; após a morte da fundadora em 2026, mantém os animais sob cuidados até a adoção.",
+      "fontes": [
+        "https://www.gazetaweb.com/noticias/tv-gazeta/apos-20-anos-de-atuacao-projeto-acolher-encerra-atividades-e-busca-ajuda-para-animais-922010",
+        "https://adotar.com.br/instituicoes/al"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "A3 - Associação Amigo dos Animais",
+      "sigla": "A3",
+      "estado": "BA",
+      "cidade": "Itabuna",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG dedicada à proteção e à adoção de cães e gatos abandonados em Itabuna, na Bahia.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/ba"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ABPA-BA - Associação Brasileira Protetora dos Animais (Seção Bahia)",
+      "sigla": "ABPA-BA",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 1939,
+      "descricao": "Uma das pioneiras da proteção animal na Bahia, mantém o Abrigo São Francisco de Assis, com centenas de cães e gatos resgatados disponíveis para adoção.",
+      "fontes": [
+        "https://adotar.com.br/instituicao/abpa-bahia",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Abrigo Salve Cão",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Floresta Azul",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abrigo de cães resgatados em Floresta Azul (BA) que integra a rede da SOS Animal Help, recebendo apoio com alimentação e atendimento veterinário.",
+      "fontes": [
+        "https://www.sosanimalhelp.org/"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Anjos d'Ajuda",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Arraial d'Ajuda",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://www.anjosdajuda.org/",
+      "cnpj": null,
+      "fundacao_ano": 2013,
+      "descricao": "ONG de proteção animal que realiza mutirões de castração, educação comunitária e resgate de cães e gatos em Arraial d'Ajuda, no sul da Bahia.",
+      "fontes": [
+        "https://www.anjosdajuda.org/"
+      ]
+    },
+    {
+      "nome": "APA - Associacao Protetora dos Animais de Feira de Santana",
+      "sigla": "APA",
+      "estado": "BA",
+      "cidade": "Feira de Santana",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://apafsa.com.br/",
+      "cnpj": null,
+      "fundacao_ano": 2002,
+      "descricao": "Associação de proteção animal de Feira de Santana que atua na adoção e no cuidado de cães e gatos abandonados desde 2002.",
+      "fontes": [
+        "apafsa.com.br",
+        "https://adotar.com.br/instituicoes/ba"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Doce Lar ONG",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Salvador",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Projeto de resgate e reabilitação de cães e gatos abandonados em Salvador, com entrevista e termo de adoção responsável.",
+      "fontes": [
+        "https://www.bahianoticias.com.br/bnhall/noticia/7878-pensando-em-adotar-um-pet-conheca-projetos-de-adocao-em-salvador-e-na-regiao-metropolitana",
+        "https://aloalobahia.com/noticias/2024/04/04/veja-8-locais-para-adocao-responsavel-de-caes-e-gatos-em-salvador"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Gatil Irmã Francisca",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Salvador",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG dedicada a gatos, que abriga centenas de felinos resgatados em Salvador com trabalho 100% voluntário e sem fins lucrativos.",
+      "fontes": [
+        "https://aloalobahia.com/noticias/2024/04/04/veja-8-locais-para-adocao-responsavel-de-caes-e-gatos-em-salvador",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Instituto Marina Adota",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Salvador",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abrigo que atua no resgate e na adoção responsável de cães em Salvador, com processo de triagem e protocolo de adoção.",
+      "fontes": [
+        "https://www.correio24horas.com.br/salvador/confira-sete-lugares-para-adotar-cachorros-e-gatos-em-salvador-0226",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Instituto Planeta dos Bichos",
+      "sigla": "IPAPB",
+      "estado": "BA",
+      "cidade": "Ilhéus",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Instituto que protege animais abandonados e promove a adoção responsável na região de Ilhéus, na Bahia.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/ba",
+        "https://www.pet-searchers.com/ongs-ba"
+      ]
+    },
+    {
+      "nome": "ONG Cao Sem Dono",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://caosemdono.com.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Atua tirando animais das ruas, tratamento e integracao a familias",
+      "fontes": [
+        "caosemdono.com.br"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Projeto Resgate - Simara do Projeto Resgate",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Teixeira de Freitas",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://simaradoprojetoresgate.com/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Projeto 100% voluntário que resgata, trata, abriga e encaminha para adoção responsável cães e gatos em Teixeira de Freitas, com mais de 12 anos de atuação.",
+      "fontes": [
+        "https://simaradoprojetoresgate.com/"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "REMCA - Rede de Mobilização pela Causa Animal",
+      "sigla": "REMCA",
+      "estado": "BA",
+      "cidade": "Lauro de Freitas",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal",
+        "meio_ambiente"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Rede dedicada à proteção animal e à criação de políticas públicas e educação pela causa animal na Região Metropolitana de Salvador.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/ba",
+        "https://aloalobahia.com/noticias/2024/04/04/veja-8-locais-para-adocao-responsavel-de-caes-e-gatos-em-salvador"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "UPAS - União de Proteção Animal de Salvador",
+      "sigla": "UPAS",
+      "estado": "BA",
+      "cidade": "Salvador",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://upasbahia.org.br/",
+      "cnpj": null,
+      "fundacao_ano": 2000,
+      "descricao": "ONG que acolhe, trata e encaminha para adoção cães e gatos abandonados em Salvador, realizando feiras de adoção mensais e mutirões de castração.",
+      "fontes": [
+        "https://observatorio3setor.org.br/lista-conheca-7-ongs-brasileiras-que-atuam-na-protecao-de-animais",
+        "https://upasbahia.org.br/",
+        "https://adotar.com.br/instituicao/upas-uniao-de-protecao-animal-de-salvador",
+        "https://www.instagram.com/uniaodeprotecaoanimalsalvador/",
+        "https://receitaws.com.br/v1/cnpj/04233188000179",
+        "https://web.archive.org/web/20100513001449/http://www.upas.org.br/"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "4patasfortaleza",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2018,
+      "descricao": "Projeto voluntário que resgata, abriga e divulga animais para adoção responsável em Fortaleza e região metropolitana desde 2018.",
+      "fontes": [
+        "https://www.atados.com.br/ong/4patasfortaleza-343633",
+        "https://www.opovo.com.br/noticias/fortaleza/2025/08/26/adocao-de-cachorro-em-fortaleza-locais-indicados-pelo-o-povo.html"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ABRACE - Amigos e Benfeitores Reabilitando Animais no Ceará",
+      "sigla": "ABRACE",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG cearense que reabilita e encaminha para adoção milhares de cães e gatos resgatados em Fortaleza e região metropolitana.",
+      "fontes": [
+        "https://www.pet-searchers.com/ongs-ce",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Abrigo Arca de Noé - Instituto de Apoio Animal",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Entidade sem fins lucrativos sediada em Fortaleza que cuida de cães e gatos abandonados, incluindo animais com necessidades especiais.",
+      "fontes": [
+        "https://adotar.com.br/instituicao/abrigo-arca-de-noe",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "nome": "Abrigo Sao Lazaro",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://abrigosaolazaro.org.br/",
+      "cnpj": "13.043.465/0001-71",
+      "fundacao_ano": 1996,
+      "descricao": "Abrigo fundado na década de 1990 que resgata e acolhe cães e gatos em Fortaleza, mantendo mais de mil animais sob cuidados e dependendo essencialmente de doações de alimentos e de recursos para atendimentos veterinários.",
+      "fontes": [
+        "https://abrigosaolazaro.org.br/",
+        "https://g1.globo.com/ce/ceara/noticia/2023/11/26/para-doar-confira-10-instituicoes-sociais-para-fazer-uma-doacao-no-fim-de-ano-no-ceara.ghtml",
+        "https://brasilapi.com.br/api/cnpj/v1/13043465000171"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Adote um Bigode",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Projeto de proteção animal de Fortaleza focado no resgate e na adoção responsável de gatos.",
+      "fontes": [
+        "https://g1.globo.com/ce/ceara/noticia/2021/04/30/quer-ajudar-veja-lista-de-abrigos-e-ongs-de-animais-que-precisam-de-doacoes-na-grande-fortaleza.ghtml",
+        "https://www.pet-searchers.com/ongs-ce"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "APATA - Associação Protetora dos Animais para Tratamento e Adoção",
+      "sigla": "APATA",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de proteção animal que atua no tratamento veterinário, castração e adoção responsável de cães e gatos resgatados em Fortaleza.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/ce",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "AQUASIS - Associação de Pesquisa e Preservação de Ecossistemas Aquáticos",
+      "sigla": "AQUASIS",
+      "estado": "CE",
+      "cidade": "Caucaia",
+      "areas_atuacao": [
+        "animais",
+        "fauna_silvestre",
+        "meio_ambiente",
+        "bem_estar_animal"
+      ],
+      "site": "https://www.aquasis.org/",
+      "cnpj": null,
+      "fundacao_ano": 1994,
+      "descricao": "ONG cearense de conservação que resgata e reabilita mamíferos marinhos (peixe-boi e boto-cinza), protege aves ameaçadas como o periquito-cara-suja e promove educação ambiental.",
+      "fontes": [
+        "https://www.aquasis.org/quemsomos",
+        "https://www.ce.gov.br/sema/?p=115700"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "GABA - Grupo de Apoio ao Bem-Estar Animal",
+      "sigla": "GABA",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Grupo ligado à Universidade Estadual do Ceará (UECE) que cuida de animais em situação de vulnerabilidade e os disponibiliza para adoção após alta médica.",
+      "fontes": [
+        "https://www.opovo.com.br/noticias/fortaleza/2025/08/26/adocao-de-cachorro-em-fortaleza-locais-indicados-pelo-o-povo.html",
+        "https://www.pet-searchers.com/ongs-ce"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Instituto Causa Pet",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Instituto de proteção animal de Fortaleza que cuida de cães e gatos resgatados, com abrigo e campanhas de adoção.",
+      "fontes": [
+        "https://g1.globo.com/ce/ceara/noticia/2021/04/30/quer-ajudar-veja-lista-de-abrigos-e-ongs-de-animais-que-precisam-de-doacoes-na-grande-fortaleza.ghtml",
+        "https://www.opovo.com.br/noticias/fortaleza/2025/12/02/caes-e-gatos-podem-ser-apadrinhados-em-fortaleza-veja-como.html"
+      ]
+    },
+    {
+      "nome": "Lar TinTin",
+      "sigla": null,
+      "estado": "CE",
+      "cidade": "Eusébio",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2007,
+      "descricao": "Abrigo que existe desde 2007 e acolhe animais deficientes, com doenças crônicas ou resgatados vítimas de maus-tratos, abrigando mais de 300 animais, entre cães, ovelhas e jumentos.",
+      "fontes": [
+        "https://g1.globo.com/ce/ceara/noticia/2023/11/26/para-doar-confira-10-instituicoes-sociais-para-fazer-uma-doacao-no-fim-de-ano-no-ceara.ghtml",
+        "https://web.archive.org/web/20210128130315/https://g1.globo.com/ce/ceara/noticia/2020/11/08/abrigo-de-protecao-animal-enfrenta-dificuldades-e-promove-vaquinha-online.ghtml"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "UPAC - União Protetora de Animais Carentes",
+      "sigla": "UPAC",
+      "estado": "CE",
+      "cidade": "Fortaleza",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2006,
+      "descricao": "ONG ativa desde 2006 que presta castrações a baixo custo, tratamentos veterinários e promove feiras de adoção em Fortaleza, atendendo mais de 300 animais por ano.",
+      "fontes": [
+        "https://www.opovo.com.br/noticias/fortaleza/2025/08/26/adocao-de-cachorro-em-fortaleza-locais-indicados-pelo-o-povo.html",
+        "https://adotar.com.br/instituicoes/ce"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "AMADA - Associação Maranhense em Defesa dos Animais",
+      "sigla": "AMADA",
+      "estado": "MA",
+      "cidade": "São Luís",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2003,
+      "descricao": "Uma das maiores e mais antigas referências de proteção animal do Maranhão, criada em 2003 para atuar voluntariamente em defesa dos animais em São Luís.",
+      "fontes": [
+        "https://g1.globo.com/ma/maranhao/noticia/2020/02/08/55-gatos-abandonados-sao-resgatados-por-voluntarios-em-sao-luis.ghtml",
+        "https://adotar.com.br/sao-luis-ma"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "GPAI - Grupo de Proteção aos Animais de Imperatriz",
+      "sigla": "GPAI",
+      "estado": "MA",
+      "cidade": "Imperatriz",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Grupo independente de protetores de Imperatriz que se uniu para resgatar, cuidar e encaminhar para adoção animais em situação de risco nas ruas.",
+      "fontes": [
+        "https://adotar.com.br/sao-luis-ma"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ONG Bicho Feliz",
+      "sigla": null,
+      "estado": "MA",
+      "cidade": "São Luís",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de São Luís que combate a crueldade animal, oferece assistência a cães e gatos resgatados e promove o amor e o respeito à vida animal.",
+      "fontes": [
+        "https://adotar.com.br/sao-luis-ma",
+        "https://www.pet-searchers.com/ongs-ma"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Patinhas Sem Teto",
+      "sigla": null,
+      "estado": "MA",
+      "cidade": "São Luís",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Ong de proteção de animais de São Luís que participa de resgates coletivos e trabalha com triagem e busca de abrigo e adoção para cães e gatos.",
+      "fontes": [
+        "https://g1.globo.com/ma/maranhao/noticia/2020/02/08/55-gatos-abandonados-sao-resgatados-por-voluntarios-em-sao-luis.ghtml"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "A4 - Associação de Amigos dos Animais Abandonados",
+      "sigla": "A4",
+      "estado": "PB",
+      "cidade": "Campina Grande",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Associação de Campina Grande que luta contra o abandono de cães e gatos e promove a adoção responsável na Paraíba.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/pb"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Adota João Pessoa",
+      "sigla": null,
+      "estado": "PB",
+      "cidade": "João Pessoa",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG que retira animais das ruas de João Pessoa, custeia tratamentos veterinários com clínicas parceiras e promove campanhas de adoção responsável.",
+      "fontes": [
+        "https://g1.globo.com/pb/paraiba/noticia/2015/01/paraibana-adota-animais-em-situacao-de-abandono-e-maus-tratos-ha-8-anos.html",
+        "https://paraibaon.com.br/noticia/11435/dia-dos-animais-protetora-de-joao-pessoa-gasta-ate-r-5-mil-para-salvar-um-cao-abandonado-e-diz-que-o-que-mais-falta-e-castracao"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "APAAB - Associação de Proteção Animal Amigo Bicho",
+      "sigla": "APAAB",
+      "estado": "PB",
+      "cidade": "João Pessoa",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de João Pessoa sem abrigo próprio que recolhe animais doentes ou acidentados, os leva a famílias cadastradas e trabalha com controle populacional e educação.",
+      "fontes": [
+        "http://jornaldaparaiba.com.br/cotidiano/vidaurbana/centro-de-zoonoses-da-capital-promove-evento-de-adocao"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Grupo Amor de Bicho",
+      "sigla": null,
+      "estado": "PB",
+      "cidade": "João Pessoa",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Grupo de proteção animal com mais de 20 anos de atuação em Joãoessoa, que divulga animais para adoção e apoia resgates na capital paraibana.",
+      "fontes": [
+        "https://paraibaon.com.br/noticia/11435/dia-dos-animais-protetora-de-joao-pessoa-gasta-ate-r-5-mil-para-salvar-um-cao-abandonado-e-diz-que-o-que-mais-falta-e-castracao"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Missão Patinhas Felizes",
+      "sigla": null,
+      "estado": "PB",
+      "cidade": "João Pessoa",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG paraibana que acolhe cerca de 200 cães e gatos em casas de membros e lares temporários, atuando em resgates, denúncias e adoção em João Pessoa.",
+      "fontes": [
+        "http://jornaldaparaiba.com.br/cotidiano/vidaurbana/abandono-e-maus-tratos-de-animais-e-crime-mas-uma-pratica-comum-em-jp",
+        "https://jornaldaparaiba.com.br/bichos/caderno-animal/dia-dos-animais-projetos-joao-pessoa"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ONG Patinha Voluntária",
+      "sigla": null,
+      "estado": "PB",
+      "cidade": "João Pessoa",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2015,
+      "descricao": "ONG da Grande João Pessoa que resgata e reabilita cães e gatos desde 2015, já tendo ajudado mais de 300 animais a encontrarem lares responsáveis.",
+      "fontes": [
+        "https://auniao.pb.gov.br/noticias/caderno_paraiba/centro-de-zoonoses-reforca-campanha-para-adocao-de-animais"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Abrigo Eu Amo Animais PE",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Recife",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2014,
+      "descricao": "Abrigo criado em 2014 que acolhe cerca de 90 cães e gatos abandonados no Grande Recife e distribui ração e medicações a outros abrigos pelo projeto Abrigo Ajudando Abrigo.",
+      "fontes": [
+        "https://www.diariodepernambuco.com.br/vida-urbana/2026/09/11723950-ha-12-anos-abrigo-no-recife-proporciona-aconchego-para-animais-abandonados.html"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Amigos Pets",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Recife",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG da Região Metropolitana do Recife que atua no resgate, tratamento e adoção responsável de cães e gatos em situação de vulnerabilidade.",
+      "fontes": [
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Cantinho da Filó",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Recife",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de resgate e adoção responsável de cães e gatos no Recife, com animais vacinados, castrados e atendimento clínico veterinário garantido.",
+      "fontes": [
+        "https://adotapet.recife.pe.gov.br/",
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ONG Pacto pela Vida Animal",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Timbaúba",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de Timbaúba (PE) que protege animais contra maus-tratos, abuso e abandono.",
+      "fontes": [
+        "https://adotar.com.br/instituicoes/pe"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ONG Todos por Guerreiro",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Camaragibe",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2020,
+      "descricao": "Criada em 2020 para custear o tratamento de um cão atropelado, hoje atua no resgate de cães e outros animais, com vacinação, castração e adoção responsável em Camaragibe.",
+      "fontes": [
+        "https://www.folhape.com.br/colunistas/folha-pet/dia-nacional-da-adocao-de-animais-saiba-como-ajudar-ongs-que-trabalham-com-pets-vulneraveis/60156"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "PetPE - Casa Liberdade e Esperança",
+      "sigla": "PetPE",
+      "estado": "PE",
+      "cidade": "Recife",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de proteção animal do Recife que mantém a Casa Liberdade e Esperança, cuidando de animais abandonados e vítimas de maus-tratos.",
+      "fontes": [
+        "https://queridopet.com.br/adocoes"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Projeto Amor Sem Fronteiras",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Recife",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2018,
+      "descricao": "Projeto nascido em 2018 com instalação gratuita de comedouros e bebedouros para cães de rua, depois ampliado para resgate, recuperação e adoção na Região Metropolitana do Recife.",
+      "fontes": [
+        "https://www.folhape.com.br/colunistas/folha-pet/dia-nacional-da-adocao-de-animais-saiba-como-ajudar-ongs-que-trabalham-com-pets-vulneraveis/60156"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Refúgio Trilogiabio",
+      "sigla": null,
+      "estado": "PE",
+      "cidade": "Camaragibe",
+      "areas_atuacao": [
+        "animais",
+        "fauna_silvestre",
+        "meio_ambiente",
+        "bem_estar_animal"
+      ],
+      "site": "https://trilogiabio.com.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Refúgio de fauna silvestre no Grande Recife que já resgatou mais de 1.200 animais, com reabilitação, educação ambiental e mais de 80 espécies protegidas.",
+      "fontes": [
+        "https://trilogiabio.com.br/",
+        "https://www2.cprh.pe.gov.br/",
+        "https://aldeiadagente.com.br/2021/01/20/animais-silvestres-mutilados-precisam-da-ajuda-de-todos/"
+      ]
+    },
+    {
+      "nome": "APIPA - Associação Piauiense de Proteção e Amor aos Animais",
+      "sigla": "APIPA",
+      "estado": "PI",
+      "cidade": "Teresina",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://apipa.ong.br",
+      "cnpj": "10.216.609/0001-56",
+      "fundacao_ano": 2007,
+      "descricao": "ONG constituída em 2007 que protege e assiste animais vítimas de maus-tratos e abandono em Teresina, mantendo abrigo com mais de 280 animais, clínica popular e adoção responsável.",
+      "fontes": [
+        "apipa.ong.br",
+        "https://apipa.ong.br/",
+        "https://g1.globo.com/pi/piaui/noticia/2021/10/04/dia-do-cachorro-caes-esperam-adocao-ha-mais-de-10-anos-em-abrigo-de-teresina-conheca-historias.ghtml",
+        "https://brasilapi.com.br/api/cnpj/v1/10216609000156"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Arca - Associação de Resgate e Cuidado Animal",
+      "sigla": "ARCA",
+      "estado": "PI",
+      "cidade": "Altos",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Instituição que acolhe cães em situação de vulnerabilidade em Altos (PI), recebendo apoio de doações e ações sociais públicas.",
+      "fontes": [
+        "https://www.pi.gov.br/instituicoes-de-protecao-animal-recebem-mais-de-meia-tonelada-de-racao-em-acao-da-ssp-pi"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Lar do Nando",
+      "sigla": null,
+      "estado": "PI",
+      "cidade": "Teresina",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2010,
+      "descricao": "Abrigo de Teresina com cerca de 600 animais resgatados (cães, gatos e jumentos), clínica veterinária própria e o primeiro SAMU animal do Piauí, atuando há 15 anos.",
+      "fontes": [
+        "https://portalodia.com/noticias/geral/causa-animal-mobiliza-herois-anonimos-e-expoe-abandono-em-teresina-445242.html",
+        "https://www.pi.gov.br/instituicoes-de-protecao-animal-recebem-mais-de-meia-tonelada-de-racao-em-acao-da-ssp-pi"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ASPAN - Associação de Proteção aos Animais",
+      "sigla": "ASPAN",
+      "estado": "RN",
+      "cidade": "Natal",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://www.aspan-rn.org/",
+      "cnpj": "03.399.956/0001-04",
+      "fundacao_ano": null,
+      "descricao": "Abrigo de cães e gatos vítimas de maus-tratos e abandono em Natal e Parnamirim, com cerca de 400 a 500 animais, feiras de adoção e grandes mutirões de castração.",
+      "fontes": [
+        "https://www.aspan-rn.org/",
+        "https://saibamais.jor.br/2024/07/solidariedade-ong-em-natal-cuida-e-resgata-mais-de-200-animais",
+        "https://brasilapi.com.br/api/cnpj/v1/03399956000104"
+      ]
+    },
+    {
+      "nome": "Instituto Hope RN",
+      "sigla": null,
+      "estado": "RN",
+      "cidade": "Natal",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://hopern.org",
+      "cnpj": "39.356.292/0001-35",
+      "fundacao_ano": 2020,
+      "descricao": "ONG sem fins lucrativos fundada e dirigida por mulheres, em Natal, que atua na proteção animal: a jornada começou como protetoras em 2010 e a organização se formalizou como ONG em 2020.",
+      "fontes": [
+        "hopern.org",
+        "https://hopern.org",
+        "https://brasilapi.com.br/api/cnpj/v1/39356292000135"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Instituto Senhores Patas",
+      "sigla": null,
+      "estado": "RN",
+      "cidade": "Parnamirim",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abrigo em Parnamirim que cuida de mais de 100 animais resgatados, entre cães, jumentos, cavalos, porcos, ovelhas e aves, disponíveis para adoção responsável.",
+      "fontes": [
+        "https://g1.globo.com/rn/rio-grande-do-norte/noticia/2022/04/15/cachorros-jumentos-e-porcos-abrigo-resgata-animais-vitimas-de-abandono-e-realiza-adocao-na-grande-natal.ghtml"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ONG Amor de 4 Patas RN",
+      "sigla": null,
+      "estado": "RN",
+      "cidade": "Macaíba",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abrigo em Macaíba que resgata animais em toda a Grande Natal, abriga cerca de 115 cães e mantém a campanha de apadrinhamento Buchinho Cheio.",
+      "fontes": [
+        "https://tribunadonorte.com.br/natal/ongs-que-cuidam-de-animais-abandonados-precisam-de-recursos-entenda"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "União Pet Brasil",
+      "sigla": "UPB",
+      "estado": "RN",
+      "cidade": "Natal",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal"
+      ],
+      "site": "https://uniaopetbrasil.org/",
+      "cnpj": null,
+      "fundacao_ano": 2022,
+      "descricao": "ONG que realiza campanhas de castração gratuita de cães e gatos em Natal, com mais de 3 mil castrações acumuladas em parceria com a Prefeitura.",
+      "fontes": [
+        "https://uniaopetbrasil.org/uniao-pet-brasil-celebra-3-anos-com-uma-acao-de-3-mil-castracoes-gratuitas-em-natal"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "ADASFA - Associação Defensora dos Animais São Francisco de Assis",
+      "sigla": "ADASFA",
+      "estado": "SE",
+      "cidade": "Aracaju",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": "07.173.074/0001-79",
+      "fundacao_ano": 2004,
+      "descricao": "Entidade de utilidade pública municipal e estadual fundada em 2004 que mantém abrigo com centenas de cães e gatos abandonados em Aracaju, com educação e denúncia de maus-tratos.",
+      "fontes": [
+        "https://adotar.com.br/instituicao/adasfa-associacao-defensora-dos-animais-sao-francisco-de-assis",
+        "https://www.clicksergipe.com.br/cotidiano/99/110303/adasfa-e-shopping-jardins-realizam-evento-de-adocao-animal-neste-sabado.html",
+        "https://brasilapi.com.br/api/cnpj/v1/07173074000179"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Bando de Bichos",
+      "sigla": null,
+      "estado": "SE",
+      "cidade": "Aracaju",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": "https://bandodebichos.org/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abrigo de Aracaju com mais de 500 animais resgatados e 300 adoções realizadas, que acolhe cães e gatos em situação de risco na capital e região sergipana.",
+      "fontes": [
+        "https://bandodebichos.org/",
+        "https://www.aracaju.se.gov.br/noticias/118283/prefeitura_presta_atendimento_veterinario_a_caes_resgatados_de_canil_clandestino_em_estancia.html"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Fraternidade Pet",
+      "sigla": null,
+      "estado": "SE",
+      "cidade": "Aracaju",
+      "areas_atuacao": [
+        "animais",
+        "bem_estar_animal",
+        "adocao_responsavel"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": 2016,
+      "descricao": "Projeto de Aracaju ativo desde 2016 com foco no controle populacional por castração e no cuidado com cães e gatos no bairro Jabotiana e regiões próximas.",
+      "fontes": [
+        "https://www.aracaju.se.gov.br/noticias/114728"
+      ]
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "Instituto Canto Vivo",
+      "sigla": null,
+      "estado": "SE",
+      "cidade": "Aracaju",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG parceira do programa Aju Animal em Aracaju, presente em feiras de adoção e no acolhimento de cães e gatos resgatados.",
+      "fontes": [
+        "https://www.aracaju.se.gov.br/noticias/108843/aju_animal_32_animais_foram_adotados_em_campanha_realizada_no_final_de_semana.html",
+        "https://www.aracaju.se.gov.br/noticias/116241/programa_aju_animal_promove_campanha_de_adocao_neste_domingo,_29.html"
+      ]
+    },
+    {
+      "nome": "ONG das Patinhas",
+      "sigla": null,
+      "estado": "SE",
+      "cidade": "Aquidabã",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Abriga mais de 100 animais em Sergipe",
+      "fontes": [
+        "https://www.ongdaspatinhas.org.br/2026/07/conheca-o-nosso-espaco.html"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "regiao": "Nordeste",
+      "nome": "S.O.S Vida Animal",
+      "sigla": null,
+      "estado": "SE",
+      "cidade": "Aracaju",
+      "areas_atuacao": [
+        "animais",
+        "adocao_responsavel",
+        "bem_estar_animal"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de proteção animal de Aracaju que participa das campanhas de adoção do programa municipal Aju Animal, resgatando e cuidando de cães e gatos.",
+      "fontes": [
+        "https://www.aracaju.se.gov.br/noticias/108843/aju_animal_32_animais_foram_adotados_em_campanha_realizada_no_final_de_semana.html"
+      ]
+    },
+    {
+      "nome": "Anjos de Rua - Manaus",
+      "sigla": null,
+      "estado": "AM",
+      "cidade": "Manaus",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://instagram.com/anjosderuamanaus/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Anjos de Rua - Manaus é um projeto de proteção animal com atuação na cidade de Manaus, no Amazonas. A organização divulga suas atividades pelo perfil no Instagram (instagram.com/anjosderuamanaus).",
+      "fontes": [
+        "instagram.com/anjosderuamanaus/",
+        "https://anjosderuamanaus.ong.br/"
+      ],
+      "regiao": "Norte"
+    },
+    {
+      "nome": "ONG Pata",
+      "sigla": null,
+      "estado": "AM",
+      "cidade": "Manaus",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://instagram.com/patamanaus/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Proteção animal no Amazonas",
+      "fontes": [
+        "https://instagram.com/patamanaus/",
+        "https://brasilapi.com.br/api/cnpj/v1/14808217000137",
+        "https://receitaws.com.br/v1/cnpj/14808217000137"
+      ],
+      "regiao": "Norte"
+    },
+    {
+      "nome": "Associacao Onca Agua",
+      "sigla": null,
+      "estado": "TO",
+      "cidade": "Palmas",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://oncadagua.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "A Associação Onça d'Água é uma organização do Tocantins dedicada à proteção animal e a resgates. Informações adicionais sobre suas atividades constam no site oficial (oncadagua.org.br).",
+      "fontes": [
+        "oncadagua.org.br"
+      ],
+      "regiao": "Norte"
+    },
+    {
+      "nome": "SOS Fauna",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://sosfauna.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Proteção da fauna silvestre, resgate e reabilitação de vítimas de tráfico e maus-tratos",
+      "fontes": [
+        "https://sosfauna.org.br/",
+        "https://web.archive.org/web/20260808094928/https://sosfauna.org.br/"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Instituto Vida Livre",
+      "sigla": null,
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://institutovidalivre.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "O Instituto Vida Livre é uma organização de proteção animal com sede no Rio de Janeiro (RJ): o site oficial (institutovidalivre.org.br) publica o endereço Rua Caminhoá, 11, Jardim Botânico, CEP 22460-230. O CNPJ 15.234.307/0001-24, em nome de Instituto Vida Livre, tem município de sede registrado no Rio de Janeiro (ReceitaWS).",
+      "fontes": [
+        "institutovidalivre.org.br",
+        "https://brasilapi.com.br/api/cnpj/v1/15234307000124"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Projeto Tamar",
+      "sigla": null,
+      "estado": "BA",
+      "cidade": "Mata de São João",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://tamar.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Principalmente marinha, mas protege fauna marinha e litorânea",
+      "fontes": [
+        "tamar.org.br",
+        "https://pt.wikipedia.org/wiki/Projeto_Tamar"
+      ],
+      "regiao": "Nordeste"
+    },
+    {
+      "nome": "Associação Mico-Leão-Dourado",
+      "sigla": null,
+      "estado": "RJ",
+      "cidade": "Silva Jardim",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://micoleao.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Conservação de espécies e proteção animal",
+      "fontes": [
+        "micoleao.org.br"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Focinhos de Luz",
+      "sigla": null,
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://www.focinhosdeluz.com/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Acolhe cães e gatos, fundado em 2010",
+      "fontes": [
+        "https://brasilapi.com.br/api/cnpj/v1/13339013000131",
+        "https://www.focinhosdeluz.com",
+        "https://receitaws.com.br/v1/cnpj/13339013000131"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Oito Vidas",
+      "sigla": null,
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://instagram.com/oitovidas8/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Oito Vidas é uma organização de proteção animal que atua no estado do Rio de Janeiro. Suas atividades são divulgadas no perfil do Instagram (instagram.com/oitovidas8).",
+      "fontes": [
+        "https://instagram.com/oitovidas8/",
+        "https://oitovidas.org/"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "SUIPA - Sociedade Union Internacional Protetora dos Animais",
+      "sigla": null,
+      "estado": "RJ",
+      "cidade": "Rio de Janeiro",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://suipa.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "A SUIPA (Sociedade Union Internacional Protetora dos Animais) é uma organização de proteção animal do Rio de Janeiro que mantém abrigo e clínica popular, segundo o registro do dataset. Informações institucionais constam no site oficial (suipa.org.br).",
+      "fontes": [
+        "suipa.org.br"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Ampara Animal",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://institutoamparanimal.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "O Instituto Ampara Animal (nome fantasia Ampara Animal) é uma associação civil sem fins lucrativos de proteção animal sediada em São Paulo (SP), registrada no CNPJ 12.791.298/0001-84 e com situação cadastral ativa desde 8 de outubro de 2010. No site oficial (institutoamparanimal.org.br) a entidade afirma funcionar como ONG-mãe: não mantém abrigos próprios e, desde 2012, apoia outras ONGs e protetores independentes com atendimento veterinário, captação e administração de doações de alimentos e medicamentos e distribuição de ração e medicamentos aos abrigos. A mesma fonte declara o título de OSCIP, em 2013, e mantém prestação de contas na página Transparência.",
+      "fontes": [
+        "https://institutoamparanimal.org.br/",
+        "https://brasilapi.com.br/api/cnpj/v1/12791298000184",
+        "https://institutoamparanimal.org.br/doacao/",
+        "https://institutoamparanimal.org.br/caes-e-gatos/",
+        "https://institutoamparanimal.org.br/transparencia/"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Instituto Caramelo",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "Ribeirão Pires",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://institutocaramelo.org",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Resgate de animais em situacoes de maus-tratos, grande porte e criadouros clandestinos",
+      "fontes": [
+        "institutocaramelo.org"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Instituto Luísa Mell",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://www.institutoluisamell.com/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Resgates massivos, especialmente de animais usados para reprodução exacerbada",
+      "fontes": [
+        "https://www.institutoluisamell.com/"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Instituto Sea Shepherd Brasil",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "areas_atuacao": [
+        "animais",
+        "meio_ambiente"
+      ],
+      "site": "https://seashepherd.org.br/",
+      "cnpj": "03.326.123/0001-05",
+      "fundacao_ano": null,
+      "descricao": "Organização brasileira da rede internacional Sea Shepherd, dedicada à proteção da fauna e da biodiversidade marinhas e ao combate à pesca ilegal.",
+      "fontes": [
+        "seashepherd.org.br",
+        "https://seashepherd.org.br/files/relatorio2022.pdf",
+        "https://seashepherd.org.br/",
+        "https://brasilapi.com.br/api/cnpj/v1/03326123000105"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "nome": "Vira lata é Dez",
+      "sigla": null,
+      "estado": "SP",
+      "cidade": "São Paulo",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://viralataedez.com.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Cuidado de mais de 900 animais em abrigo próprio no interior de SP",
+      "fontes": [
+        "viralataedez.com.br",
+        "https://brasilapi.com.br/api/cnpj/v1/05551027000196",
+        "https://ongviralataedez.com/sobre",
+        "https://receitaws.com.br/v1/cnpj/05551027000196"
+      ],
+      "regiao": "Sudeste"
+    },
+    {
+      "regiao": "Sul",
+      "nome": "Associação do Amigo Animal",
+      "sigla": "Amigo Animal",
+      "estado": "PR",
+      "cidade": "Curitiba",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://amigoanimal.org.br/",
+      "cnpj": "04.086.238/0001-32",
+      "fundacao_ano": 2000,
+      "descricao": "ONG que resgata, abriga, castra e promove a adoção de cães e gatos abandonados em Curitiba e região metropolitana, mantendo abrigo com mais de mil cães.",
+      "fontes": [
+        "https://amigoanimal.org.br/historia.aspx",
+        "https://amigoanimal.org.br/",
+        "https://brasilapi.com.br/api/cnpj/v1/04086238000132"
+      ]
+    },
+    {
+      "nome": "Amor Vira-Lata",
+      "sigla": null,
+      "estado": "RS",
+      "cidade": "Caxias do Sul",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://instagram.com/amorviralata/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Amor Vira-Lata é uma organização de proteção animal atuante no Rio Grande do Sul, com foco no público registrado no nome: cães e gatos sem raça definida (vira-latas). A organização se apresenta pelo Instagram (instagram.com/amorviralata).",
+      "fontes": [
+        "https://instagram.com/amorviralata/",
+        "https://adotar.com.br/instituicao/amor-vira-lata"
+      ],
+      "regiao": "Sul"
+    },
+    {
+      "nome": "APAD - Associação Protetora dos Animais Desamparados",
+      "sigla": null,
+      "estado": "SC",
+      "cidade": "Rio do Sul",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://facebook.com/apadrsl/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "A APAD (Associação Protetora dos Animais Desamparados) é uma entidade de proteção animal com sede em Rio do Sul, Santa Catarina, constituída em 17 de julho de 2009. O município a declarou de utilidade pública na Lei nº 5.170/2011, que localiza a sede na Rua Padre Francisco Spaeth, nº 322, no bairro Santana. O site oficial se identifica como APAD de Rio do Sul e divulga o CNPJ 11.356.234/0001-92 como chave PIX, o mesmo número registrado no Mapa das OSCs para o endereço em Rio do Sul (SC); a entidade também mantém a página facebook.com/apadrsl.",
+      "fontes": [
+        "facebook.com/apadrsl/",
+        "https://apad.com.br/",
+        "https://diariomunicipal.sc.gov.br/atos/150282",
+        "https://mapaosc.ipea.gov.br/detalhar/714435",
+        "https://brasilapi.com.br/api/cnpj/v1/11356234000192"
+      ],
+      "regiao": "Sul"
+    },
+    {
+      "nome": "APAMA",
+      "sigla": null,
+      "estado": "RS",
+      "cidade": "Lajeado",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://apamaong.com.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "A APAMA é uma organização de proteção animal do Rio Grande do Sul, identificada no Instagram pelo perfil apamaong. O registro atual do dataset não traz cidade-sede, site institucional ou ano de fundação.",
+      "fontes": [
+        "https://instagram.com/apamaong/",
+        "https://brasilapi.com.br/api/cnpj/v1/20618910000140",
+        "https://apamaong.com.br/"
+      ],
+      "regiao": "Sul"
+    },
+    {
+      "nome": "Convidas",
+      "sigla": null,
+      "estado": "RS",
+      "cidade": "Passo Fundo",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://convidas.org.br/site/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Conservação da vida silvestre no RS",
+      "fontes": [
+        "convidas.org.br"
+      ],
+      "regiao": "Sul"
+    },
+    {
+      "nome": "Espaço Silvestre",
+      "sigla": null,
+      "estado": "SC",
+      "cidade": "Florianópolis",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "O Espaço Silvestre é uma organização de proteção animal com foco em fauna silvestre, sediada em Florianópolis, Santa Catarina, onde está registrado o CNPJ 03.213.678/0001-40, em nome de Instituto Espaço Silvestre (ReceitaWS). O mesmo CNPJ consta do site institucional, recuperado em arquivo Wayback. O endereço espacosilvestre.org.br estava fora do ar na verificação deste ciclo.",
+      "fontes": [
+        "https://brasilapi.com.br/api/cnpj/v1/03213678000140",
+        "https://web.archive.org/web/20231227220326/https://www.espacosilvestre.org.br/",
+        "https://receitaws.com.br/v1/cnpj/03213678000140",
+        "https://noticias.sc.gov.br/ima-participa-da-soltura-de-bugios-ruivos-em-florianopolis-com-o-instituto-espaco-silvestre/",
+        "https://novamata.org/iniciativa/instituto-espaco-silvestre/"
+      ],
+      "regiao": "Sul"
+    },
+    {
+      "regiao": "Sul",
+      "nome": "Instituto Anjos do Mar Brasil",
+      "sigla": null,
+      "estado": "SC",
+      "cidade": "Itajaí",
+      "areas_atuacao": [
+        "animais",
+        "meio_ambiente"
+      ],
+      "site": "https://www.anjosdomar.org.br/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de Itajaí que atua na proteção dos oceanos e da fauna marinha com projetos de educação ambiental e ações de conservação.",
+      "fontes": [
+        "https://www.anjosdomar.org.br/",
+        "https://imdh.ufsc.br/observatorio-de-direitos-humanos/mapeamento-atores-em-direitos-humanos/entidades-sociedade-civil-por-cidade/"
+      ]
+    },
+    {
+      "nome": "Viva Bicho",
+      "sigla": null,
+      "estado": "SC",
+      "cidade": "Balneário Camboriú",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": "https://instagram.com/ongvivabicho/",
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "Viva Bicho é uma organização de proteção animal de Santa Catarina, cujas atividades são divulgadas no perfil do Instagram (instagram.com/ongvivabicho).",
+      "fontes": [
+        "https://instagram.com/ongvivabicho/",
+        "https://pagina3.com.br/variedades/com-superlotacao-ong-viva-bicho-promove-feiras-de-adocao-em-balneario-camboriu/",
+        "https://portalmenina.com.br/ong-viva-bicho-promove-feira-de-adocao-em-balneario-camboriu/"
+      ],
+      "regiao": "Sul"
+    }
+  ]
+}

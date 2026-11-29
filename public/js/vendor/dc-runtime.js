@@ -839,15 +839,12 @@
       return {};
     }
   };
-  function evalDcLogic(src) {
-    //! nosemgrep: eval-and-function-constructor
-    const fn = new Function(
-      "DCLogic",
-      "StreamableLogic",
-      "React",
-      src + '\n;return (typeof Component!=="undefined"&&Component)||undefined;'
-    );
-    return fn(StreamableLogic, StreamableLogic, getReact());
+  // Sem eval (CSP sem 'unsafe-eval'): a lógica da página é um <script> comum (js/app.js) que
+  // registra window.__dcLogic, uma fábrica que recebe DCLogic e React e devolve a classe Component.
+  function evalDcLogic() {
+    const factory = window.__dcLogic;
+    if (typeof factory !== "function") throw new Error("lógica da página (js/app.js) não foi carregada");
+    return factory(StreamableLogic, StreamableLogic, getReact());
   }
 
   // src/component.ts
@@ -1214,13 +1211,9 @@
         }).code : src;
         const module = { exports: {} };
         const before = new Set(Object.keys(window));
-        //! nosemgrep: eval-and-function-constructor
-        new Function("React", "module", "exports", "require", code)(
-          getReact(),
-          module,
-          module.exports,
-          () => ({})
-        );
+        // Sem unsafe-eval não há como executar o código do módulo; x-import não é usado no site.
+        void code;
+        throw new Error("x-import não é suportado sem unsafe-eval: " + url);
         const globals = {};
         for (const k of Object.keys(window)) {
           if (!before.has(k) && typeof window[k] === "function") {
@@ -1763,7 +1756,7 @@
       if (parsed.props) r.propsMeta = parsed.props;
       if (parsed.preview) r.preview = parsed.preview;
       if (parsed.template) updateHtml(name, parsed.template);
-      if (parsed.js) updateJs(name, parsed.js);
+      updateJs(name, parsed.js);
     }
     return {
       registry,

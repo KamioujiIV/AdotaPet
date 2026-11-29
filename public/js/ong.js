@@ -12,7 +12,7 @@ const PET_STATUS = { available: ['Disponível', 'approved'], adopted: ['Adotado'
 const REQ_STATUS = { pending: 'Pendente', approved: 'Aprovado', rejected: 'Recusado', withdrawn: 'Adotante desistiu' };
 const WITHDRAW_LABEL = { mudanca_planos: 'Mudança de planos', moradia: 'Moradia não permite', financeiro: 'Questões financeiras', saude: 'Saúde / alergia', familia: 'Família não concordou', adaptacao: 'O pet não se adaptou', outro: 'Outro motivo' };
 const REP_STATUS = { pending: 'Pendente', accepted: 'Aceita', rejected: 'Recusada' };
-const REP_TYPES = { maus: 'Maus-tratos', abandono: 'Abandono', preso: 'Preso ou acorrentado', fome: 'Sem água ou comida', ferido: 'Animal ferido', outro: 'Outro' };
+const REP_TYPES = { maus: 'Maus-tratos', abandono: 'Abandono', preso: 'Preso ou acorrentado', fome: 'Sem água ou comida', ferido: 'Animal ferido', atropelado: 'Atropelado', doente: 'Doente sem tratamento', envenenado: 'Envenenamento', intemperie: 'Exposto a sol ou chuva', acumulo: 'Acúmulo de animais', rinha: 'Rinha ou briga', venda: 'Venda ou criação irregular', outro: 'Outro' };
 const METHODS = { pix: 'PIX', card: 'Cartão', boleto: 'Boleto' };
 const DON_STATUS = { confirmed: 'Confirmada', pending: 'Aguardando', canceled: 'Cancelada' };
 
@@ -298,7 +298,7 @@ function renderReports() {
     const card = el('article', { class: 'req', 'aria-label': `Denúncia ${r.protocol}` },
       el('div', { class: 'req-top' },
         el('div', {},
-          el('div', { class: 'req-name' }, `${REP_TYPES[r.type] || 'Denúncia'}${r.species ? ` · ${r.species}` : ''}`),
+          el('div', { class: 'req-name' }, `${r.type.split(',').map((t) => REP_TYPES[t] || 'Outro').join(', ')}${r.species ? ` · ${r.species}` : ''}`),
           el('div', { class: 'req-date' }, `${r.protocol} · recebida em ${fmtDate.format(new Date(r.createdAt))}`)),
         el('span', { class: `status ${r.status}` }, REP_STATUS[r.status])),
       el('dl', {},

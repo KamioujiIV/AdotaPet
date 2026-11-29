@@ -8,7 +8,11 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "criar-admin": "node scripts/criar-admin.js",
-    "testar-email": "node scripts/testar-email.js"
+    "testar-email": "node scripts/testar-email.js",
+    "test": "node scripts/testar-credenciais.js && node scripts/testar-rotas.js",
+    "test:security": "node --test --test-concurrency=1 \"tests/security/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:functional": "node node_modules/playwright/cli.js test"
   },
   "nodemonConfig": {
     "watch": [
@@ -21,6 +25,10 @@
     "nodemailer": "^10.4.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "agent-browser": "^0.43.0",
+    "jsdom": "^31.0.1",
+    "nodemon": "^3.1.14",
+    "playwright": "^1.65.1",
+    "puppeteer": "^25.19.0"
   }
 }

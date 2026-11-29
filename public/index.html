@@ -220,6 +220,37 @@
           </div>
           <span style="font:800 15px var(--font-sans);background:#111;color:#fff;padding:10px 18px;border-radius:999px">{{ petCount }} esperando um lar</span>
         </div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <div style="flex:1;min-width:min(100%,240px)">
+              <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" search="{{ true }}" icon="search" type="search" aria-label="Buscar animais" placeholder="Buscar por nome, raça, espécie ou ONG…" value="{{ petQ }}" sc-camel-on-change="{{ onPetQ }}" hint-size="100%,48px"></x-import>
+            </div>
+            <button sc-camel-on-click="{{ togglePetF }}" aria-expanded="{{ showPetF }}" style="display:flex;align-items:center;gap:6px;height:48px;padding:0 18px;border-radius:999px;border:1px solid #ddd;background:#fff;color:#111;font:800 14px var(--font-sans);cursor:pointer;white-space:nowrap"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px">tune</span>{{ petFilterLabel }}</button>
+            <sc-if value="{{ petFiltered }}" hint-placeholder-val="{{ false }}">
+              <button sc-camel-on-click="{{ clearPetF }}" style="height:48px;padding:0 14px;border:none;background:none;color:#c2410c;font:800 14px var(--font-sans);cursor:pointer;white-space:nowrap">Limpar</button>
+            </sc-if>
+          </div>
+          <sc-if value="{{ showPetF }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#fff;border:1px solid #ececec;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ petFilters }}" as="g" hint-placeholder-count="5">
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#64748b;margin-bottom:8px">{{ g.label }}</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <sc-for list="{{ g.opts }}" as="o" hint-placeholder-count="3">
+                      <button sc-camel-on-click="{{ o.pick }}" aria-pressed="{{ o.on }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.color }};font:700 14px var(--font-sans);padding:7px 16px;border-radius:999px;cursor:pointer;white-space:nowrap">{{ o.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ petFiltered }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:14px;color:#64748b">{{ shownText }}</div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ noPets }}" hint-placeholder-val="{{ false }}">
+          <div style="text-align:center;padding:40px 16px;color:#64748b;background:#fff;border:1px dashed #ddd;border-radius:20px">Nenhum animal com esses filtros. <button sc-camel-on-click="{{ clearPetF }}" style="border:none;background:none;color:#c2410c;font:800 15px var(--font-sans);cursor:pointer;padding:0">Limpar filtros</button></div>
+        </sc-if>
         <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px">
           <sc-for list="{{ pets }}" as="p" hint-placeholder-count="6">
             <div style="background:#fff;border:1px solid #ececec;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s ease,box-shadow .15s ease" style-hover="transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.08)">
@@ -367,6 +398,7 @@
             </sc-for>
             <span style="margin-left:auto;font-size:14px;color:#64748b">{{ ngoCountText }}</span>
           </div>
+          <p style="font-size:12px;color:#64748b;margin:0 0 12px">Localização das ONGs de referência: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" style="color:#64748b">OpenStreetMap</a> (licença ODbL). Referência de cidade, não endereço exato.</p>
           <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px">
             <sc-for list="{{ ngoList }}" as="n" hint-placeholder-count="4">
               <div style="background:#fff;border:{{ n.border }};border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:12px">
@@ -377,17 +409,25 @@
                     </sc-if>
                     <div style="font-size:18px;font-weight:800">{{ n.name }}</div>
                     <div style="font-size:13px;color:#64748b;margin-top:2px">{{ n.addressText }}</div>
+                    <sc-if value="{{ n.catalogo }}" hint-placeholder-val="{{ false }}">
+                      <span data-testid="selo-referencia" style="display:inline-block;font:800 11px var(--font-sans);letter-spacing:.04em;color:#1d4ed8;background:#eff6ff;border-radius:999px;padding:3px 9px;margin-top:6px">Referência · localização aproximada</span>
+                    </sc-if>
                   </div>
                   <span style="flex:none;font:800 14px var(--font-sans);background:#111;color:#fff;padding:5px 11px;border-radius:999px;white-space:nowrap">{{ n.distText }}</span>
                 </div>
                 <sc-if value="{{ n.hasPhone }}" hint-placeholder-val="{{ false }}">
                   <a href="{{ n.tel }}" style="font-size:14px;color:#111;display:flex;align-items:center;gap:6px;text-decoration:none"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;color:#f97316">call</span>{{ n.phone }}</a>
                 </sc-if>
+                <sc-if value="{{ n.hasSite }}" hint-placeholder-val="{{ false }}">
+                  <a href="{{ n.siteUrl }}" target="_blank" rel="noopener noreferrer" style="font-size:14px;color:#111;display:flex;align-items:center;gap:6px;text-decoration:none"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;color:#f97316">language</span>Ver site</a>
+                </sc-if>
                 <div style="display:flex;gap:8px;margin-top:auto">
                   <a href="{{ n.mapsUrl }}" target="_blank" rel="noopener" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:40px;border-radius:12px;border:1px solid #ddd;font:800 13px var(--font-sans);color:#111;text-decoration:none;white-space:nowrap"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px">directions</span>Como chegar</a>
-                  <div style="flex:1">
-                    <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Button" variant="accent" size="sm" full-width="{{ true }}" sc-camel-on-click="{{ n.donate }}" hint-size="100%,40px">Doar</x-import>
-                  </div>
+                  <sc-if value="{{ n.canDonate }}" hint-placeholder-val="{{ true }}">
+                    <div style="flex:1">
+                      <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Button" variant="accent" size="sm" full-width="{{ true }}" sc-camel-on-click="{{ n.donate }}" hint-size="100%,40px">Doar</x-import>
+                    </div>
+                  </sc-if>
                 </div>
               </div>
             </sc-for>
@@ -530,7 +570,7 @@
                     </sc-for>
                   </div>
                   <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Nome impresso no cartão" placeholder="Como está no cartão" value="{{ card.name }}" sc-camel-on-change="{{ on.cardName }}" hint-size="100%,70px"></x-import>
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
                     <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Validade" inputmode="numeric" placeholder="MM/AA" value="{{ card.exp }}" sc-camel-on-change="{{ on.cardExp }}" hint-size="100%,70px"></x-import>
                     <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="CVV" icon="lock" inputmode="numeric" placeholder="{{ cvvPh }}" value="{{ card.cvv }}" sc-camel-on-change="{{ on.cardCvv }}" hint-size="100%,70px"></x-import>
                   </div>
@@ -647,6 +687,11 @@
                   </button>
                 </sc-for>
               </div>
+              <sc-if value="{{ repHasOther }}" hint-placeholder-val="{{ false }}">
+                <div style="margin-top:12px">
+                  <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Qual é o outro motivo? *" icon="edit" placeholder="Ex.: animal preso em telhado, cão solto em rodovia…" value="{{ rep.other }}" sc-camel-on-change="{{ on.repOther }}" hint-size="100%,70px"></x-import>
+                </div>
+              </sc-if>
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px">
@@ -836,7 +881,7 @@
           <h2 style="margin:0 0 18px;font-size:18px;font-weight:900">Senha</h2>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px">
             <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Senha atual" type="password" value="{{ pwd.cur }}" sc-camel-on-change="{{ on.pwdCur }}" hint-size="100%,70px"></x-import>
-            <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Nova senha" type="password" placeholder="Mínimo de 6 caracteres" value="{{ pwd.next }}" sc-camel-on-change="{{ on.pwdNext }}" hint-size="100%,70px"></x-import>
+            <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Nova senha" type="password" placeholder="Mínimo de 8 caracteres" value="{{ pwd.next }}" sc-camel-on-change="{{ on.pwdNext }}" hint-size="100%,70px"></x-import>
             <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Confirmar nova senha" type="password" value="{{ pwd.conf }}" sc-camel-on-change="{{ on.pwdConf }}" hint-size="100%,70px"></x-import>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap">
@@ -883,7 +928,7 @@
             <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px">
               <span class="material-symbols-outlined" aria-hidden="true" style="font-size:56px;color:#f97316">hourglass_top</span>
               <h3 style="margin:0;font-size:24px;font-weight:800">Cadastro em análise</h3>
-              <p style="margin:0 0 8px;font-size:15px;color:#64748b;overflow-wrap:anywhere">Recebemos os dados da sua ONG. Um administrador vai analisar o cadastro e você receberá um e-mail em <strong style="color:#111">{{ authEmail }}</strong> assim que ele for liberado.</p>
+              <p style="margin:0 0 8px;font-size:15px;color:#64748b;overflow-wrap:anywhere">Recebemos os dados da sua ONG. Confirme o e-mail pelo link que enviamos para <strong style="color:#111">{{ authEmail }}</strong>. Um administrador vai analisar o cadastro e você receberá outro e-mail assim que ele for liberado.</p>
               <button sc-camel-on-click="{{ goHome }}" style="width:100%;height:52px;border:none;border-radius:12px;background:#f97316;color:#fff;font:700 17px var(--font-sans);cursor:pointer" style-hover="background:#ea580c">Voltar para o início</button>
             </div>
           </sc-if>
@@ -903,6 +948,33 @@
                 <p role="status" style="margin:0;padding:12px 14px;border-radius:12px;background:#fff3e8;color:#9a3412;font-size:13px;line-height:1.45">{{ forgotMsg }}</p>
               </sc-if>
               <button type="button" sc-camel-on-click="{{ sendForgot }}" disabled="{{ cantForgot }}" style="width:100%;margin-top:8px;padding:14px;border:none;border-radius:12px;background:{{ forgotBg }};color:#fff;font:700 17px var(--font-sans);cursor:pointer">{{ forgotLabel }}</button>
+              <button type="button" sc-camel-on-click="{{ openHelp }}" style="align-self:center;border:none;background:none;cursor:pointer;font:700 14px var(--font-sans);color:#c2410c;padding:8px;min-height:44px">Não lembro o e-mail da conta</button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ authHelp }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <button type="button" sc-camel-on-click="{{ backToForgot }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;border:none;background:none;cursor:pointer;font:700 14px var(--font-sans);color:#64748b;padding:0"><span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px">arrow_back</span>Voltar</button>
+              <div>
+                <h3 style="margin:0 0 6px;font-size:22px;font-weight:800;color:#0f172a">Não lembro o e-mail</h3>
+                <p style="margin:0;font-size:14px;color:#64748b">Preencha o formulário. Ele vai para a equipe do AdotaPet, que encontra sua conta, cria uma senha nova e fala com você pelo telefone.</p>
+              </div>
+              <sc-if value="{{ helpForm }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-direction:column;gap:12px">
+                  <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Nome completo *" autocomplete="name" value="{{ help.name }}" sc-camel-on-change="{{ on.helpName }}" hint-size="100%,70px"></x-import>
+                  <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Telefone *" icon="call" inputmode="tel" autocomplete="tel" placeholder="(XX)XXXXX-XXXX" value="{{ help.phone }}" sc-camel-on-change="{{ on.helpPhone }}" hint-size="100%,70px"></x-import>
+                  <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Cidade" autocomplete="address-level2" value="{{ help.city }}" sc-camel-on-change="{{ on.helpCity }}" hint-size="100%,70px"></x-import>
+                  <x-import component-from-global-scope="ListaSmartDesignSystem_b999bd.Input" label="Outro contato (opcional)" placeholder="Outro e-mail ou WhatsApp" value="{{ help.contact }}" sc-camel-on-change="{{ on.helpContact }}" hint-size="100%,70px"></x-import>
+                  <label style="display:block">
+                    <span style="display:block;font-size:13px;font-weight:700;color:#64748b;margin-bottom:6px">O que você lembra da conta? *</span>
+                    <textarea value="{{ help.details }}" sc-camel-on-change="{{ on.helpDetails }}" rows="4" name="detalhes" placeholder="Ex.: criei a conta em março, acho que o e-mail termina em @hotmail, adotei a Luna…" style="display:block;width:100%;box-sizing:border-box;border:1px solid #ddd;border-radius:12px;padding:12px;font:15px/1.5 var(--font-sans);resize:vertical"></textarea>
+                  </label>
+                  <button type="button" sc-camel-on-click="{{ sendHelp }}" disabled="{{ cantHelp }}" style="width:100%;margin-top:4px;padding:14px;border:none;border-radius:12px;background:{{ helpBg }};color:#fff;font:700 17px var(--font-sans);cursor:pointer">{{ helpLabel }}</button>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hasHelpMsg }}" hint-placeholder-val="{{ false }}">
+                <p role="status" style="margin:0;padding:12px 14px;border-radius:12px;background:#fff3e8;color:#9a3412;font-size:13px;line-height:1.45">{{ helpMsg }}</p>
+              </sc-if>
             </div>
           </sc-if>
 
@@ -1061,7 +1133,7 @@
   </sc-if>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script src="js/app.js"></script>
+<script src="js/app.js"></script>
 <script src="js/main.js"></script>
 
 
