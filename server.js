@@ -10,17 +10,20 @@ const ongRoutes = require('./lib/routes/ong');
 const passwordRoutes = require('./lib/routes/password');
 const userRoutes = require('./lib/routes/user');
 const { router: publicRoutes, nearbyApproved } = require('./lib/routes/public');
+const { nearbyCatalog } = require('./lib/catalogo');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 const SUPABASE_KEY = SUPABASE_SECRET_KEY || SUPABASE_PUBLIC_KEY;
 
-app.set('trust proxy', 'loopback');
+// TRUST_PROXY: número de saltos (ex.: 1) ou IP/faixa confiável; sem valor, só loopback.
+const trustProxy = (process.env.TRUST_PROXY || '').trim() || 'loopback';
+app.set('trust proxy', /^\d+$/.test(trustProxy) ? Number(trustProxy) : trustProxy);
 app.disable('x-powered-by');
 
 // Cabeçalhos de segurança. O CSP libera só o que o site usa: fotos do Supabase Storage e as
-// APIs de mapa (OpenStreetMap). 'unsafe-inline'/'unsafe-eval' são exigidos pelo dc-runtime,
-// que monta a página a partir do template em index.html.
+// APIs de mapa (OpenStreetMap). script-src não libera inline nem eval: a lógica da página é
+// js/app.js (arquivo próprio) e o dc-runtime monta o template de index.html sem new Function.
 const SUPABASE_ORIGIN = (() => { try { return new URL(SUPABASE_URL).origin; } catch { return ''; } })();
 app.use((req, res, next) => {
   res.set({
@@ -34,13 +37,14 @@ app.use((req, res, next) => {
       "object-src 'none'",
       "frame-ancestors 'none'",
       "form-action 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self'",
       "style-src 'self' 'unsafe-inline'",
       `img-src 'self' data: blob: ${SUPABASE_ORIGIN}`.trim(),
       "font-src 'self'",
       "connect-src 'self' https://nominatim.openstreetmap.org https://photon.komoot.io https://overpass-api.de",
     ].join('; '),
   });
+  if (req.secure) res.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   if (req.path.startsWith('/api/')) res.set('Cache-Control', 'no-store');
   next();
 });
@@ -86,17 +90,22 @@ app.get('/api/abrigos', async (req, res) => {
   // ONGs aprovadas pelo administrador + ONGs da tabela `ngos` do Supabase (se configurado).
   const places = [];
   try {
-    places.push(...await nearbyApproved(lat, lng, radiusKm));
+    places.push(...(await nearbyApproved(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false })));
   } catch (err) {
     console.error('[abrigos] ONGs aprovadas:', err.message);
   }
   if (SUPABASE_URL && SUPABASE_KEY) {
     try {
-      places.push(...await searchSupabase(lat, lng, radiusKm));
+      places.push(...(await searchSupabase(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false })));
     } catch (err) {
       console.error('[abrigos]', err.message);
       if (!places.length) return res.status(502).json({ error: 'Falha ao consultar o Supabase' });
     }
+  }
+  try {
+    places.push(...nearbyCatalog(lat, lng, radiusKm));
+  } catch (err) {
+    console.error('[abrigos] catálogo:', err.message);
   }
   res.json({ source: 'adotapet', places });
 });
@@ -129,7 +138,7 @@ app.use((err, req, res, next) => {
 // Confere se o Supabase tem todas as tabelas que o site usa (avisa no terminal se faltar alguma).
 async function checkSchema() {
   if (store.kind !== 'supabase') return;
-  const tables = ['admins', 'ngo_requests', 'ngo_sessions', 'pets', 'adoption_requests', 'reports', 'donations', 'password_resets', 'users', 'user_sessions'];
+  const tables = ['admins', 'ngo_requests', 'ngo_sessions', 'pets', 'adoption_requests', 'reports', 'donations', 'password_resets', 'users', 'user_sessions', 'account_help_requests'];
   const missing = [];
   for (const t of tables) {
     try { await store.table(t).select({}, { columns: t.endsWith('sessions') || t === 'password_resets' ? ['tokenHash'] : ['id'], limit: 1 }); } catch { missing.push(t); }
@@ -138,7 +147,7 @@ async function checkSchema() {
   else console.log('Banco de dados: todas as tabelas encontradas');
 }
 
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`AdotaPet rodando em http://localhost:${PORT}`);
   console.log(`Painel do administrador: http://localhost:${PORT}/admin.html`);
   console.log(`Painel da ONG: http://localhost:${PORT}/ong.html`);

@@ -1,0 +1,194 @@
+{
+  "gerado_em": "2026-11-29T18:39:55.665Z",
+  "fonte": "Nominatim/OpenStreetMap",
+  "cidades": {
+    "Brasília|DF": {
+      "lat": -15.7939869,
+      "lng": -47.8828
+    },
+    "Caarapó|MS": {
+      "lat": -22.6349267,
+      "lng": -54.8240903
+    },
+    "Campo Grande|MS": {
+      "lat": -20.4640173,
+      "lng": -54.6162947
+    },
+    "Dourados|MS": {
+      "lat": -22.2206145,
+      "lng": -54.812208
+    },
+    "Chapada dos Guimarães|MT": {
+      "lat": -15.464343,
+      "lng": -55.749857
+    },
+    "Arapiraca|AL": {
+      "lat": -9.754866,
+      "lng": -36.661471
+    },
+    "Maceió|AL": {
+      "lat": -9.6476843,
+      "lng": -35.7339264
+    },
+    "Itabuna|BA": {
+      "lat": -14.793173,
+      "lng": -39.2750341
+    },
+    "Salvador|BA": {
+      "lat": -12.9822499,
+      "lng": -38.4812772
+    },
+    "Floresta Azul|BA": {
+      "lat": -14.8602238,
+      "lng": -39.6561384
+    },
+    "Arraial d'Ajuda|BA": {
+      "lat": -16.4904102,
+      "lng": -39.1771303
+    },
+    "Feira de Santana|BA": {
+      "lat": -12.2578934,
+      "lng": -38.9598047
+    },
+    "Ilhéus|BA": {
+      "lat": -14.792599,
+      "lng": -39.0453843
+    },
+    "São Paulo|SP": {
+      "lat": -23.5506507,
+      "lng": -46.6333824
+    },
+    "Teixeira de Freitas|BA": {
+      "lat": -17.5384774,
+      "lng": -39.7451701
+    },
+    "Lauro de Freitas|BA": {
+      "lat": -12.89242,
+      "lng": -38.3127691
+    },
+    "Fortaleza|CE": {
+      "lat": -3.7932167,
+      "lng": -38.5280359
+    },
+    "Caucaia|CE": {
+      "lat": -3.771737,
+      "lng": -38.7905702
+    },
+    "Eusébio|CE": {
+      "lat": -3.893169,
+      "lng": -38.463461
+    },
+    "São Luís|MA": {
+      "lat": -2.5295265,
+      "lng": -44.2963942
+    },
+    "Imperatriz|MA": {
+      "lat": -5.5269279,
+      "lng": -47.478115
+    },
+    "Campina Grande|PB": {
+      "lat": -7.2246743,
+      "lng": -35.8771292
+    },
+    "João Pessoa|PB": {
+      "lat": -7.1215981,
+      "lng": -34.882028
+    },
+    "Recife|PE": {
+      "lat": -8.0584933,
+      "lng": -34.8848193
+    },
+    "Timbaúba|PE": {
+      "lat": -7.5118822,
+      "lng": -35.316076
+    },
+    "Camaragibe|PE": {
+      "lat": -8.0213832,
+      "lng": -34.9810768
+    },
+    "Teresina|PI": {
+      "lat": -5.0874608,
+      "lng": -42.8049571
+    },
+    "Altos|PI": {
+      "lat": -5.0639436,
+      "lng": -42.4811898
+    },
+    "Natal|RN": {
+      "lat": -5.805398,
+      "lng": -35.2080905
+    },
+    "Parnamirim|RN": {
+      "lat": -5.9153334,
+      "lng": -35.2679913
+    },
+    "Macaíba|RN": {
+      "lat": -5.8561372,
+      "lng": -35.3523774
+    },
+    "Aracaju|SE": {
+      "lat": -10.9162061,
+      "lng": -37.0774655
+    },
+    "Aquidabã|SE": {
+      "lat": -10.2837579,
+      "lng": -37.0188687
+    },
+    "Manaus|AM": {
+      "lat": -3.1316333,
+      "lng": -59.9825041
+    },
+    "Palmas|TO": {
+      "lat": -10.1837852,
+      "lng": -48.3336423
+    },
+    "Rio de Janeiro|RJ": {
+      "lat": -22.9110137,
+      "lng": -43.2093727
+    },
+    "Mata de São João|BA": {
+      "lat": -12.530685,
+      "lng": -38.300898
+    },
+    "Silva Jardim|RJ": {
+      "lat": -22.5687871,
+      "lng": -42.3915444
+    },
+    "Ribeirão Pires|SP": {
+      "lat": -23.7134177,
+      "lng": -46.4160929
+    },
+    "Curitiba|PR": {
+      "lat": -25.4295963,
+      "lng": -49.2712724
+    },
+    "Caxias do Sul|RS": {
+      "lat": -29.1685045,
+      "lng": -51.1796385
+    },
+    "Rio do Sul|SC": {
+      "lat": -27.2162607,
+      "lng": -49.643654
+    },
+    "Lajeado|RS": {
+      "lat": -29.4671522,
+      "lng": -51.9624046
+    },
+    "Passo Fundo|RS": {
+      "lat": -28.2550598,
+      "lng": -52.3966606
+    },
+    "Florianópolis|SC": {
+      "lat": -27.5973002,
+      "lng": -48.5496098
+    },
+    "Itajaí|SC": {
+      "lat": -26.9046787,
+      "lng": -48.6552979
+    },
+    "Balneário Camboriú|SC": {
+      "lat": -26.9924395,
+      "lng": -48.6339782
+    }
+  }
+}

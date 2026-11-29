@@ -57,6 +57,7 @@
       <button type="button" role="tab" data-filter="approved" aria-selected="false">Aprovadas <span class="count" data-count="approved">0</span></button>
       <button type="button" role="tab" data-filter="rejected" aria-selected="false">Recusadas <span class="count" data-count="rejected">0</span></button>
       <button type="button" role="tab" data-filter="admins" aria-selected="false">Administradores</button>
+      <button type="button" role="tab" data-filter="contas" aria-selected="false">Contas e senhas <span class="count" id="help-count">0</span></button>
     </div>
 
     <div id="list" class="list" aria-live="polite"></div>
@@ -82,6 +83,36 @@
         <div class="card">
           <h2>Administradores</h2>
           <ul id="admin-list" class="plain"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="contas" hidden>
+      <div class="grid2">
+        <div class="card">
+          <h2>Trocar senha de uma conta</h2>
+          <p class="muted small">Busque a pessoa ou a ONG, escolha a conta e defina uma senha nova. Não precisa de autorização da pessoa: ela recebe um e-mail avisando e precisa entrar de novo. Confirme a identidade (por telefone, por exemplo) antes de trocar.</p>
+          <form id="search-form" class="row" novalidate>
+            <input name="q" placeholder="Nome, e-mail, cidade ou telefone" aria-label="Buscar conta" autocomplete="off" required>
+            <button type="submit" class="btn ghost">Buscar</button>
+          </form>
+          <ul id="account-list" class="plain"></ul>
+          <form id="pwd-form" novalidate hidden>
+            <p class="note" id="pwd-target"></p>
+            <label>Nova senha
+              <span class="pwd-wrap">
+                <input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Mínimo de 8 caracteres" required>
+                <button type="button" class="pwd-eye" aria-label="Mostrar senha"><span class="material-symbols-outlined" aria-hidden="true">visibility</span></button>
+              </span>
+            </label>
+            <p class="error" role="alert" hidden></p>
+            <button type="submit" class="btn primary full">Trocar senha</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Pedidos de quem não lembra o e-mail</h2>
+          <p class="muted small">Enviados pelo "Não lembro o e-mail" da tela de login. Ligue para a pessoa, encontre a conta ao lado e troque a senha.</p>
+          <ul id="help-list" class="plain"></ul>
         </div>
       </div>
     </div>

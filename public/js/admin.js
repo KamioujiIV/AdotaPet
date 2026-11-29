@@ -54,6 +54,7 @@ function showPanel(admin) {
   $('#who').hidden = false;
   $('#who-name').textContent = admin.name;
   loadRequests();
+  loadHelp();
 }
 
 function el(tag, attrs = {}, ...children) {
@@ -77,10 +78,12 @@ function render() {
   requests.forEach((r) => { counts[r.status]++; });
   document.querySelectorAll('[data-count]').forEach((c) => { c.textContent = counts[c.dataset.count]; });
 
-  const isAdmins = filter === 'admins';
+  const isAdmins = filter === 'admins', isContas = filter === 'contas';
   $('#admins').hidden = !isAdmins;
-  $('#list').hidden = isAdmins;
+  $('#contas').hidden = !isContas;
+  $('#list').hidden = isAdmins || isContas;
   if (isAdmins) return loadAdmins();
+  if (isContas) return loadHelp();
 
   const list = requests.filter((r) => r.status === filter);
   const box = $('#list');
@@ -178,6 +181,94 @@ async function loadAdmins() {
     $('#admin-list').replaceChildren(...admins.map((a) => el('li', {}, a.name, el('span', {}, a.email))));
   } catch (err) { toast(err.message); }
 }
+
+// ---------- contas e senhas ----------
+
+let target = null; // conta escolhida para trocar a senha
+
+async function loadHelp() {
+  try {
+    const { requests: list } = await api('/admin/ajuda');
+    $('#help-count').textContent = list.filter((r) => r.status === 'pending').length;
+    const box = $('#help-list');
+    box.replaceChildren();
+    if (!list.length) { box.append(el('li', { class: 'muted small' }, 'Nenhum pedido.')); return; }
+    for (const r of list) {
+      const pending = r.status === 'pending';
+      box.append(el('li', { class: 'req' },
+        el('div', { class: 'req-top' },
+          el('div', {}, el('div', { class: 'req-name' }, r.name), el('div', { class: 'req-date' }, fmtDate.format(new Date(r.createdAt)))),
+          el('span', { class: `status ${pending ? 'pending' : 'approved'}` }, pending ? 'Pendente' : 'Resolvido')),
+        el('dl', {}, field('Telefone', r.phone, `tel:${r.phone.replace(/[^\d+]/g, '')}`), field('Cidade', r.city), field('Contato', r.contact)),
+        el('p', { class: 'about' }, r.details),
+        pending
+          ? el('div', { class: 'row end' },
+            el('button', { type: 'button', class: 'btn ghost sm', onclick: () => searchFor(r.name) }, 'Buscar conta'),
+            el('button', { type: 'button', class: 'btn ok sm', onclick: () => resolveHelp(r.id) }, 'Marcar como resolvido'))
+          : el('p', { class: 'note' }, `Resolvido por ${r.resolvedBy || '—'}${r.resolvedAt ? ` em ${fmtDate.format(new Date(r.resolvedAt))}` : ''}`)));
+    }
+  } catch (err) { toast(err.message); }
+}
+
+async function resolveHelp(id) {
+  try {
+    await api(`/admin/ajuda/${id}/resolver`, { method: 'POST' });
+    toast('Pedido marcado como resolvido.');
+    loadHelp();
+  } catch (err) { toast(err.message); }
+}
+
+async function searchAccounts(q) {
+  const box = $('#account-list');
+  box.replaceChildren();
+  $('#pwd-form').hidden = true;
+  target = null;
+  try {
+    const { accounts } = await api(`/admin/contas?q=${encodeURIComponent(q)}`);
+    if (!accounts.length) { box.append(el('li', { class: 'muted small' }, 'Nenhuma conta encontrada.')); return; }
+    for (const a of accounts) {
+      const kind = a.kind === 'ngo' ? `ONG (${(STATUS[a.status] || a.status).toLowerCase()})` : 'Conta pessoal';
+      box.append(el('li', {},
+        el('button', { type: 'button', class: 'btn ghost sm', onclick: () => pickAccount(a) }, 'Escolher'),
+        ` ${a.name} — ${a.email} · ${kind}${a.phone ? ` · ${a.phone}` : ''}${a.city ? ` · ${a.city}` : ''}`));
+    }
+  } catch (err) { toast(err.message); }
+}
+
+function searchFor(q) {
+  $('#search-form').q.value = q;
+  searchAccounts(q);
+}
+
+function pickAccount(a) {
+  target = a;
+  const form = $('#pwd-form');
+  form.reset();
+  showError(form, '');
+  $('#pwd-target').textContent = `Nova senha para ${a.name} (${a.email})`;
+  form.hidden = false;
+  form.password.focus();
+}
+
+$('#search-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  searchAccounts(e.currentTarget.q.value.trim());
+});
+
+$('#pwd-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.currentTarget, btn = $('button[type=submit]', form);
+  if (!target) return;
+  if (form.password.value.length < 8) return showError(form, 'A senha precisa ter pelo menos 8 caracteres.');
+  if (!confirm(`Trocar a senha de ${target.name} (${target.email})? A pessoa recebe um e-mail avisando.`)) return;
+  btn.disabled = true; showError(form, '');
+  try {
+    const res = await api('/admin/contas/senha', { body: { kind: target.kind, id: target.id, password: form.password.value } });
+    form.hidden = true;
+    toast(`Senha trocada. ${res.email?.sent ? 'A pessoa recebeu um e-mail avisando.' : res.email?.error ? `Mas o aviso por e-mail falhou: ${res.email.error}` : 'SMTP não configurado: o aviso foi salvo em data/emails/.'}`);
+    target = null;
+  } catch (err) { showError(form, err.message); } finally { btn.disabled = false; }
+});
 
 // ---------- eventos ----------
 

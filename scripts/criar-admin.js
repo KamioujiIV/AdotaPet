@@ -2,6 +2,7 @@
 // Também aceita variáveis: ADMIN_NAME, ADMIN_EMAIL e ADMIN_PASSWORD (útil em servidores).
 const readline = require('readline');
 const store = require('../lib/store');
+const credentials = require('../lib/credentials');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,10 +32,13 @@ function ask(rl, question, hidden = false) {
 
   const [existing] = await store.table('admins').select({ email });
   if (existing) {
-    await store.table('admins').update({ id: existing.id }, { name: String(name).trim(), passwordHash: store.hashPassword(password) });
+    await store.table('admins').update({ id: existing.id }, { name: String(name).trim() });
+    await credentials.setPassword('admins', existing, password);
     console.log(`\nAdministrador ${email} já existia: nome e senha atualizados.`);
   } else {
-    await store.table('admins').insert({ name: String(name).trim(), email, passwordHash: store.hashPassword(password) });
+    // Criado já confirmado no Supabase Auth (sem e-mail de confirmação).
+    const cred = await credentials.newCredentials(email, password, { confirm: false });
+    await store.table('admins').insert({ name: String(name).trim(), email, ...cred });
     console.log(`\nAdministrador ${email} criado.`);
   }
   console.log(store.kind === 'supabase' ? 'Salvo no Supabase (tabela admins).' : 'Salvo em data/db.json (Supabase não configurado no .env).');

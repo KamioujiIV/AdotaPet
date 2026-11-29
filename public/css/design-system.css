@@ -1,9 +1,6 @@
 /* ListaSmart Design System — global entry point.
    Consumers link THIS file. Keep it as @import lines only. */
-/* ListaSmart — Fonts
-   The Android app uses the platform default (Roboto). We ship Roboto via
-   Google Fonts so consuming designs match the product. Mono uses Roboto Mono
-   for prices/tabular figures. */
+/* Typography uses the bundled Nunito and Roboto Mono font files. */
 /* ListaSmart — Colors
    Lifted verbatim from the app theme (values/themes.xml, values/colors.xml).
    The app is monochrome (near-black + white on light gray) with a single
@@ -54,14 +51,13 @@
 }
 
 /* ListaSmart — Typography
-   Roboto across the board (the Android platform font). Sizes mirror the app's
-   sp values: 22 title, 18 section, 16 emphasis, 14/13 body, 12 label.
-   Prices use Roboto Mono for clean tabular alignment. */
+   Sizes mirror the app's sp values: 22 title, 18 section, 16 emphasis,
+   14/13 body, 12 label. Prices use Roboto Mono for tabular alignment. */
 :root {
-  --font-sans: "Roboto", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, sans-serif;
   --font-mono: "Roboto Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Weights (Roboto ships 400/500/700/900) */
+  /* Font weight tokens used across the interface. */
   --fw-regular: 400; /* @kind font */
   --fw-medium: 500; /* @kind font */
   --fw-bold: 700; /* @kind font */

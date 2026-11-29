@@ -126,7 +126,8 @@ create table if not exists public.reports (
   id uuid primary key default gen_random_uuid(),
   protocol text not null unique,
   ngo_id uuid references public.ngo_requests (id) on delete set null,
-  type text not null check (type in ('maus', 'abandono', 'preso', 'fome', 'ferido', 'outro')),
+  -- Um ou mais tipos separados por vírgula (ex.: 'abandono,fome').
+  type text not null check (type ~ '^(maus|abandono|preso|fome|ferido|atropelado|doente|envenenado|intemperie|acumulo|rinha|venda|outro)(,(maus|abandono|preso|fome|ferido|atropelado|doente|envenenado|intemperie|acumulo|rinha|venda|outro))*$'),
   species text not null default '',
   when_text text not null default '',
   place text not null,
@@ -254,3 +255,34 @@ drop policy if exists "ONGs são públicas" on public.ngos;
 create policy "ONGs são públicas" on public.ngos for select to anon, authenticated using (true);
 create index if not exists ngos_lat_lng_idx on public.ngos (latitude, longitude);
 update public.ngos set phone = public.format_phone_br(phone) where phone is not null and phone !~ '^\(\d{2}\)\d{4,5}-\d{4}$';
+
+-- Senhas no Supabase Auth (veja migrations/20261116130000_supabase_auth.sql).
+alter table public.users add column if not exists auth_user_id uuid unique;
+alter table public.admins add column if not exists auth_user_id uuid unique;
+alter table public.ngo_requests add column if not exists auth_user_id uuid;
+create index if not exists ngo_requests_auth_user_id_idx on public.ngo_requests (auth_user_id);
+alter table public.users alter column password_hash drop not null;
+alter table public.admins alter column password_hash drop not null;
+alter table public.ngo_requests alter column password_hash drop not null;
+
+-- Pedidos "não lembro o e-mail" (veja migrations/20261116150000_pedidos_ajuda_conta.sql).
+create table if not exists public.account_help_requests (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 3 and 120),
+  phone text not null default '',
+  city text not null default '',
+  contact text not null default '',
+  details text not null,
+  status text not null default 'pending' check (status in ('pending', 'resolved')),
+  resolved_at timestamptz,
+  resolved_by text,
+  created_at timestamptz not null default now()
+);
+create index if not exists account_help_requests_status_idx on public.account_help_requests (status, created_at desc);
+
+-- Só o servidor (chave secreta) lê e grava; o navegador não acessa a tabela.
+alter table public.account_help_requests enable row level security;
+revoke all on public.account_help_requests from anon, authenticated;
+grant select, insert, update, delete on public.account_help_requests to service_role;
+drop policy if exists "Somente o servidor" on public.account_help_requests;
+create policy "Somente o servidor" on public.account_help_requests as restrictive for all to anon, authenticated using (false) with check (false);

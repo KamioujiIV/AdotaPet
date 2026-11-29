@@ -1,6 +1,6 @@
 // AdotaPet — lógica da página (dados + estado + valores usados pelo template em index.html).
-// Não é carregado como <script> comum: js/main.js busca este arquivo e o entrega ao dc-runtime,
-// que o avalia com `DCLogic` e `React` no escopo.
+// Carregado como <script> comum; registra window.__dcLogic, que o dc-runtime chama com DCLogic e React.
+window.__dcLogic = function (DCLogic, StreamableLogic, React) {
 const U = (id) => `img/${id}.jpg`;
 const PETS = [
   { id: 'luna', name: 'Luna', species: 'Cachorro', breed: 'Golden Retriever', age: 24, sex: 'Fêmea', size: 'Grande', img: U('1552053831-71594a27632d'), ngoName: 'Abrigo São Francisco', vac: true, cast: true, verm: true, description: 'Luna é muito dócil e adora brincar com crianças. Tem bastante energia e precisa de espaço para correr.' },
@@ -12,7 +12,8 @@ const PETS = [
 ];
 const MAX_KM = 30;
 const AMOUNTS = [20, 50, 100, 200];
-const IMPACT = [[100, 'ajudam em castrações e cirurgias.'], [50, 'pagam vacinas anuais básicas.'], [20, 'alimentam um animal por uma semana.']];
+// shortcut: custo médio fixo de castração + cirurgia por animal; trocar pelo valor real da ONG quando houver.
+const COST_PER_ANIMAL = 100;
 const METHODS = [
   { id: 'pix', label: 'PIX', sub: 'QR Code na hora', icon: 'qr_code_2' },
   { id: 'card', label: 'Cartão', sub: 'Crédito, até 3x', icon: 'credit_card' },
@@ -27,11 +28,15 @@ const BRANDS = [
 ];
 const REPORT_TYPES = [
   ['maus', 'Maus-tratos', 'front_hand'], ['abandono', 'Abandono', 'wrong_location'], ['preso', 'Preso ou acorrentado', 'link'],
-  ['fome', 'Sem água ou comida', 'water_drop'], ['ferido', 'Animal ferido', 'healing'], ['outro', 'Outro', 'more_horiz'],
+  ['fome', 'Sem água ou comida', 'water_drop'], ['ferido', 'Animal ferido', 'healing'], ['atropelado', 'Atropelado', 'car_crash'],
+  ['doente', 'Doente sem tratamento', 'sick'], ['envenenado', 'Envenenamento', 'skull'], ['intemperie', 'Exposto a sol ou chuva', 'thunderstorm'],
+  ['acumulo', 'Acúmulo de animais', 'groups'], ['rinha', 'Rinha ou briga', 'sports_mma'], ['venda', 'Venda ou criação irregular', 'sell'],
+  ['outro', 'Outro', 'more_horiz'],
 ];
 const REPORT_SPECIES = ['Cachorro', 'Gato', 'Cavalo', 'Ave', 'Silvestre', 'Outro'];
 const REPORT_WHEN = ['Agora', 'Hoje', 'Esta semana', 'Há mais tempo'];
-const EMPTY_REPORT = { type: '', species: '', when: '', place: '', desc: '', anon: true, contact: '', step: 'form', proto: '' };
+// type e species aceitam várias opções (listas); when é um momento só.
+const EMPTY_REPORT = { type: [], other: '', species: [], when: '', place: '', desc: '', anon: true, contact: '', step: 'form', proto: '' };
 const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const fmtKm = (d) => (d < 1 ? `${Math.round(d * 1000)} m` : `${d.toFixed(1).replace('.', ',')} km`);
 const km = (a, b) => {
@@ -106,6 +111,10 @@ const withDist = (pos, list) => {
     .filter((n) => n.dist <= MAX_KM && !seen.has(n.name.toLowerCase()) && seen.add(n.name.toLowerCase()))
     .sort((a, b) => a.dist - b.dist);
 };
+// ONG do catálogo de referência: não cadastrada no AdotaPet, localização aproximada. Sem origem vale como cadastrada.
+const isCatalogo = (n) => n.origem === 'catalogo';
+// Site vem de fonte externa: só http(s) vira link.
+const safeHttpUrl = (u) => { try { const x = new URL(String(u || '')); return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
 
 // 1) ONGs cadastradas no Supabase (via servidor). 2) OpenStreetMap, se não houver servidor ou nenhuma ONG cadastrada por perto.
 async function fetchSupabase(pos) {
@@ -200,13 +209,21 @@ class Component extends DCLogic {
     rep: EMPTY_REPORT, reports: [], remotePets: [], adoptionIds: {}, repBusy: false, repError: '', donBusy: false,
     adoptAsk: null, adoptMsg: '', quit: null, quitReason: '', quitDetails: '', quitBusy: false,
     auth: 'login', signup: { name: '', email: '', pwd: '', phone: '', city: '', address: '', cnpj: '' }, authBusy: false, authError: '', showSuPwd: false, forgotEmail: '', forgotMsg: '', forgotBusy: false,
-    toast: '',
+    toast: '', petQ: '', petF: {}, showPetF: false,
+    help: { name: '', phone: '', city: '', contact: '', details: '' }, helpBusy: false, helpMsg: '', helpDone: false,
   };
 
   componentDidMount() {
     this.onResize = () => this.setState({ vw: window.innerWidth });
     window.addEventListener('resize', this.onResize);
     this.onResize();
+    // Volta do link de confirmação de cadastro (Supabase Auth redireciona para /?confirmado=1, com #error=... se falhou).
+    if (new URLSearchParams(location.search).has('confirmado')) {
+      const failed = /error/.test(location.hash);
+      history.replaceState(null, '', '/');
+      this.go('login', { auth: 'login' });
+      this.say(failed ? 'Este link de confirmação expirou ou já foi usado. Entre para pedir outro.' : 'E-mail confirmado! Agora é só entrar.');
+    }
     fetch('/api/pets').then((r) => (r.ok ? r.json() : { pets: [] })).then(({ pets }) => this.setState({ remotePets: (pets || []).map(fromApiPet) })).catch(() => {});
     fetch('/api/conta/me').then((r) => (r.ok ? r.json() : null)).then((data) => { if (data?.user) { this.setUser(data.user); this.loadHistory(); } }).catch(() => {});
     this.timer = setInterval(() => {
@@ -214,6 +231,22 @@ class Component extends DCLogic {
     }, 1000);
   }
   componentWillUnmount() { window.removeEventListener('resize', this.onResize); clearInterval(this.timer); clearTimeout(this.toastT); }
+  // Pets de exemplo e doações que o servidor não guarda ficam no navegador, por conta, para sobreviver ao F5.
+  // shortcut: só vale neste navegador; se o servidor passar a guardar tudo, remover.
+  componentDidUpdate() {
+    const s = this.state;
+    if (!s.logged || !s.profile.email) return;
+    const data = JSON.stringify({ requested: s.requested.filter((id) => PETS.some((p) => p.id === id)), donations: s.donations });
+    // Só grava quando muda (o timer do PIX e cada tecla também disparam esta função). A chave entra na
+    // comparação: outra conta na mesma aba com o mesmo conteúdo ainda precisa gravar na chave dela.
+    const key = `adotapet:${s.profile.email}`;
+    if (key + data === this.lastSaved) return;
+    this.lastSaved = key + data;
+    try { localStorage.setItem(key, data); } catch { /* armazenamento bloqueado */ }
+  }
+  loadLocal = (email) => {
+    try { return JSON.parse(localStorage.getItem(`adotapet:${email}`)) || {}; } catch { return {}; }
+  };
 
   go = (screen, extra = {}) => { this.setState({ screen, menuOpen: false, ...extra }); window.scrollTo({ top: 0 }); };
   say = (toast) => { clearTimeout(this.toastT); this.setState({ toast }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600); };
@@ -326,7 +359,14 @@ class Component extends DCLogic {
     }
   };
 
-  setUser = (u) => this.setState({ logged: true, profile: { name: u.name, email: u.email, phone: u.phone || '', city: u.city || '' }, draft: null });
+  setUser = (u) => {
+    const local = this.loadLocal(u.email);
+    this.setState((s) => ({
+      logged: true, profile: { name: u.name, email: u.email, phone: u.phone || '', city: u.city || '' }, draft: null,
+      requested: [...new Set([...s.requested, ...(local.requested || [])])],
+      donations: s.donations.length ? s.donations : local.donations || [],
+    }));
+  };
 
   // Pedidos, doações e denúncias da conta, vindos do banco.
   loadHistory = async () => {
@@ -357,6 +397,8 @@ class Component extends DCLogic {
     try {
       if (s.auth === 'signup' && !isOng) {
         const data = await postJson('/api/conta/cadastro', { name: su.name, email: su.email, password: su.pwd });
+        // Com Supabase Auth a conta só vale depois do link de confirmação enviado por e-mail.
+        if (data.pending) return this.setState({ auth: 'sent', authBusy: false, signup: { ...su, pwd: '' } });
         return enter(data.user);
       }
       if (s.auth === 'signup') {
@@ -377,9 +419,12 @@ class Component extends DCLogic {
         const u = await postJson('/api/conta/login', { email: su.email, password: su.pwd });
         return enter(u.user);
       }
+      if (data.unconfirmed) return this.setState({ auth: 'sent' });
       if (!res.ok) throw new Error(data.error || 'Não foi possível entrar.');
       window.location.href = '/ong.html';
     } catch (err) {
+      // 403 no login da conta pessoal = e-mail ainda não confirmado.
+      if (err.status === 403) return this.setState({ auth: 'sent', authBusy: false });
       this.setState({ authBusy: false, authError: err instanceof TypeError ? 'Sem conexão com o servidor. Tente de novo.' : err.message });
     }
   };
@@ -395,8 +440,10 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state;
     const scr = s.screen;
-    const ALL = [...s.remotePets, ...PETS];
-    const findPet = (id) => ALL.find((x) => x.id === id);
+    // Vitrine e contagens usam só os pets do banco; PETS de exemplo ficam acessíveis por id (caixa de adoção, detalhe).
+    // Vitrine e contagens usam só os pets do banco; PETS de exemplo ficam acessíveis por id (caixa de adoção, detalhe).
+    const ALL = s.remotePets;
+    const findPet = (id) => ALL.find((x) => x.id === id) || PETS.find((x) => x.id === id);
 
     const petView = (p) => {
       const req = s.requested.includes(p.id);
@@ -406,7 +453,24 @@ class Component extends DCLogic {
         open: () => this.go('pet', { petId: p.id }), adopt: (e) => (s.logged ? this.askAdopt(e, p) : this.go('login', { auth: 'login', afterLogin: 'pet', petId: p.id })),
       };
     };
-    const pets = ALL.map(petView);
+    const chip = (on) => ({ on, bg: on ? '#f97316' : '#fff', color: on ? '#fff' : '#111', border: on ? '#f97316' : '#ddd' });
+    // Busca + filtros da vitrine (clicar de novo no filtro marcado desmarca).
+    const norm = (x) => String(x || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const pf = s.petF, q = norm(s.petQ.trim());
+    const ageGroup = (m) => (m < 12 ? 'Filhote' : m <= 84 ? 'Adulto' : 'Idoso');
+    const PET_FILTERS = [
+      ['species', 'Espécie', [...new Set(ALL.map((p) => p.species))], (p) => p.species],
+      ['size', 'Porte', ['Pequeno', 'Médio', 'Grande'], (p) => p.size],
+      ['sex', 'Sexo', ['Fêmea', 'Macho'], (p) => p.sex],
+      ['age', 'Idade', ['Filhote', 'Adulto', 'Idoso'], (p) => ageGroup(p.age)],
+      ['health', 'Saúde', ['Vacinado', 'Castrado', 'Vermifugado'], (p) => [p.vac && 'Vacinado', p.cast && 'Castrado', p.verm && 'Vermifugado']],
+    ];
+    const shown = ALL.filter((p) => (!q || [p.name, p.breed, p.species, p.ngoName].some((x) => norm(x).includes(q)))
+      && PET_FILTERS.every(([k, , , get]) => !pf[k] || [].concat(get(p)).includes(pf[k])));
+    const petFilters = PET_FILTERS.map(([k, label, opts]) => ({
+      label, opts: opts.map((o) => ({ label: o, ...chip(pf[k] === o), pick: () => this.setState((st) => ({ petF: { ...st.petF, [k]: st.petF[k] === o ? '' : o } })) })),
+    }));
+    const pets = shown.map(petView);
     const cur = petView(findPet(s.petId) || PETS[0]);
     const pet = {
       ...cur,
@@ -431,12 +495,16 @@ class Component extends DCLogic {
       const on = s.radius === r;
       return { on, label: `Até ${r} km`, pick: () => this.setState({ radius: r }), bg: on ? '#f97316' : '#fff', color: on ? '#fff' : '#111', border: on ? '#f97316' : '#ddd' };
     });
-    const ngoList = s.ngos.filter((n) => n.dist <= s.radius).map((n, i) => ({
-      ...n, distText: fmtKm(n.dist), nearest: i === 0, border: i === 0 ? '2px solid #f97316' : '1px solid #ececec',
-      addressText: n.address || 'Endereço não informado', hasPhone: !!n.phone, tel: `tel:${n.phone.replace(/[^\d+]/g, '')}`,
-      mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`,
-      donate: () => { this.setDon({ ngo: n.id, ngoName: n.name, ngoDist: n.dist, step: 'form' }); this.go('doacoes'); },
-    }));
+    const ngoList = s.ngos.filter((n) => n.dist <= s.radius).map((n, i) => {
+      const catalogo = isCatalogo(n), phone = String(n.phone || ''), site = catalogo ? safeHttpUrl(n.site) : '';
+      return {
+        ...n, phone, catalogo, siteUrl: site, hasSite: !!site, canDonate: !catalogo,
+        distText: fmtKm(n.dist), nearest: i === 0 && !n.catalogo, border: i === 0 && !n.catalogo ? '2px solid #f97316' : '1px solid #ececec',
+        addressText: n.address || 'Endereço não informado', hasPhone: !!phone, tel: `tel:${phone.replace(/[^\d+]/g, '')}`,
+        mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`,
+        donate: () => { this.setDon({ ngo: n.id, ngoName: n.name, ngoDist: n.dist, step: 'form' }); this.go('doacoes'); },
+      };
+    });
 
     // Doação
     const d = s.don;
@@ -444,10 +512,11 @@ class Component extends DCLogic {
     const valid = Number.isFinite(value) && value >= MIN_DON && value <= MAX_DON;
     const valueProblem = !d.custom || valid ? '' : !Number.isFinite(value) ? 'Valor inválido' : value < MIN_DON ? `Mínimo de ${brl(MIN_DON)}` : `Máximo de ${brl(MAX_DON)}`;
     // A ONG escolhida continua valendo mesmo que a lista de ONGs mude (nova busca) ou que ela não esteja entre as primeiras.
-    const chosenNgo = s.ngos.find((n) => n.id === d.ngo) || (d.ngo !== 'geral' && d.ngoName ? { id: d.ngo, name: d.ngoName, dist: d.ngoDist } : null);
+    const chosenNgo = s.ngos.find((n) => n.id === d.ngo && !isCatalogo(n)) || (d.ngo !== 'geral' && !String(d.ngo).startsWith('cat/') && d.ngoName ? { id: d.ngo, name: d.ngoName, dist: d.ngoDist } : null);
     const donNgoName = chosenNgo ? chosenNgo.name : 'Doação geral';
     const sel = (on) => ({ on, border: on ? '2px solid #f97316' : '1px solid #ececec', bg: on ? '#fff3e8' : '#fff', iconColor: on ? '#f97316' : '#64748b' });
-    const nearNgos = s.ngos.slice(0, 7);
+    // Doação só para ONG cadastrada: o catálogo de referência não entra nas opções.
+    const nearNgos = s.ngos.filter((n) => !isCatalogo(n)).slice(0, 7);
     if (chosenNgo && !nearNgos.some((n) => n.id === chosenNgo.id)) nearNgos.unshift(chosenNgo);
     const ngoOptions = [
       ...nearNgos.map((n) => ({ id: n.id, name: n.name, ngoName: n.name, ngoDist: n.dist, sub: Number.isFinite(n.dist) ? `${fmtKm(n.dist)} de você` : 'ONG escolhida', icon: 'home_work' })),
@@ -459,8 +528,10 @@ class Component extends DCLogic {
     });
     const methods = METHODS.map((m) => ({ ...m, ...sel(d.method === m.id), pick: () => this.setDon({ method: m.id }) }));
     const donMethodName = METHODS.find((m) => m.id === d.method).label;
-    const imp = IMPACT.find(([v]) => value >= v);
-    const impactText = valid && imp ? `Com ${brl(value)}: R$ ${imp[0]} ${imp[1]}` : 'Toda doação ajuda em resgates, vacinas e alimentação.';
+    const animals = Math.floor(value / COST_PER_ANIMAL);
+    const impactText = !valid ? 'Toda doação ajuda em resgates, vacinas e alimentação.'
+      : animals < 1 ? `Com ${brl(value)}: você ajuda a pagar a castração e a cirurgia de 1 animal.`
+      : `Com ${brl(value)}: ${animals} ${animals === 1 ? 'animal pode' : 'animais podem'} ter acesso a castração e cirurgias.`;
 
     const r = rng(Math.round(value * 100) + d.ngo.length * 17);
     const N = 29, cell = 6, rects = [];
@@ -488,10 +559,8 @@ class Component extends DCLogic {
     const hit = BRANDS.find(([, , re]) => re.test(digits));
     const brandId = digits.length >= 1 && hit ? hit[0] : 'none';
     const brand = { visa: brandId === 'visa', master: brandId === 'master', elo: brandId === 'elo', amex: brandId === 'amex', hiper: brandId === 'hiper', none: brandId === 'none' };
-    const brandChips = [...BRANDS].reverse().map(([id, label]) => {
-      const on = id === brandId;
-      return { label, border: on ? '#f97316' : '#ececec', color: on ? '#c2410c' : (brandId === 'none' ? '#64748b' : '#b0b0b0'), bg: on ? '#fff3e8' : '#fff' };
-    });
+    // Só a bandeira reconhecida aparece; sem número reconhecido, nenhuma.
+    const brandChips = brandId === 'none' ? [] : [{ label: hit[1], border: '#f97316', color: '#c2410c', bg: '#fff3e8' }];
     const isAmex = brandId === 'amex';
     const maxLen = isAmex ? 15 : 16;
     const cardNumberShown = isAmex
@@ -501,7 +570,7 @@ class Component extends DCLogic {
       digits.length !== maxLen ? `o número do cartão (${maxLen} dígitos)` : !luhn(digits) ? 'um número de cartão válido (confira os dígitos)' : '',
       c.name.trim().length > 2 ? '' : 'o nome impresso no cartão',
       expOk(c.exp) ? '' : /^\d{2}\/\d{2}$/.test(c.exp) ? 'uma validade que não esteja vencida' : 'a validade (MM/AA)',
-      c.cvv.length === (isAmex ? 4 : 3) ? '' : `o CVV (${isAmex ? 4 : 3} dígitos)`,
+      c.cvv.length === 3 ? '' : 'o CVV (3 dígitos)',
     ].filter(Boolean);
     const cantPay = cardProblems.length > 0;
     const cardHint = cantPay ? `Falta informar ${cardProblems.join(', ').replace(/, ([^,]*)$/, ' e $1')}.` : '';
@@ -517,9 +586,9 @@ class Component extends DCLogic {
     const draft = s.draft || s.profile;
     const dirty = JSON.stringify(draft) !== JSON.stringify(s.profile);
     const p = s.pwd;
-    const pwdOk = p.cur.length > 0 && p.next.length >= 6 && p.next === p.conf;
-    const pwdBad = p.next && (p.next.length < 6 || (p.conf && p.next !== p.conf));
-    const pwdHint = !p.next ? 'Use pelo menos 6 caracteres.' : p.next.length < 6 ? 'A nova senha precisa ter 6 caracteres ou mais.' : p.conf && p.next !== p.conf ? 'As senhas não conferem.' : p.conf ? 'Tudo certo.' : 'Confirme a nova senha.';
+    const pwdOk = p.cur.length > 0 && p.next.length >= 8 && p.next === p.conf;
+    const pwdBad = p.next && (p.next.length < 8 || (p.conf && p.next !== p.conf));
+    const pwdHint = !p.next ? 'Use pelo menos 8 caracteres.' : p.next.length < 8 ? 'A nova senha precisa ter 8 caracteres ou mais.' : p.conf && p.next !== p.conf ? 'As senhas não conferem.' : p.conf ? 'Tudo certo.' : 'Confirme a nova senha.';
     const initials = s.profile.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
     const H = s.history;
     const fmtDay = (iso) => new Date(iso).toLocaleDateString('pt-BR');
@@ -545,18 +614,20 @@ class Component extends DCLogic {
 
     // Denúncias
     const rp = s.rep;
-    const chip = (on) => ({ on, bg: on ? '#f97316' : '#fff', color: on ? '#fff' : '#111', border: on ? '#f97316' : '#ddd' });
     const repMissing = [
-      !rp.type && 'o tipo de situação',
+      !rp.type.length && 'o tipo de situação',
+      rp.type.includes('outro') && rp.other.trim().length < 3 && 'qual é o outro motivo',
       rp.place.trim().length < 5 && 'o local',
       rp.desc.trim().length < 20 && 'uma descrição (mín. 20 caracteres)',
       !rp.anon && !(phoneOk(rp.contact) || /\S+@\S+\.\S+/.test(rp.contact)) && 'um contato para retorno (telefone (XX)XXXXX-XXXX ou e-mail)',
     ].filter(Boolean);
-    const repTypeLabel = (id) => (REPORT_TYPES.find(([x]) => x === id) || [, 'Outro'])[1];
+    // Aceita um tipo, uma lista ou "abandono,fome" (como vem do servidor).
+    const repTypeLabel = (ids) => String(ids).split(',').map((id) => (REPORT_TYPES.find(([x]) => x === id) || [, 'Outro'])[1]).join(', ');
+    const toggle = (list, v) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
     const su = s.signup;
-    const emailOk = /\S+@\S+\.\S+/.test(su.email), pwdLen = su.pwd.length >= 6;
-    const authOk = s.auth !== 'signup' ? emailOk && pwdLen
+    const emailOk = /\S+@\S+\.\S+/.test(su.email), pwdLen = su.pwd.length >= 8;
+    const authOk = s.auth !== 'signup' ? emailOk && su.pwd.length > 0
       : s.role === 'ong' ? su.name.trim().length >= 3 && emailOk && pwdLen && phoneOk(su.phone) && su.city.trim().length >= 2
       : !!su.name.trim() && emailOk && pwdLen;
     const NAV = [['adocao', 'Adoção', 'pets'], ['denuncias', 'Denúncias', 'warning'], ['ongs', 'ONGs', 'location_on'], ['doacoes', 'Doações', 'volunteer_activism']];
@@ -594,7 +665,13 @@ class Component extends DCLogic {
       hasRequests: s.requested.length > 0, noRequests: s.requested.length === 0, requestCount: s.requested.length,
       initials, profile: s.profile, hasPhone: !!s.profile.phone, hasCity: !!s.profile.city, profileIncomplete: !phoneOk(s.profile.phone),
       isAdocao: scr === 'adocao', isPet: scr === 'pet', isPedidos: scr === 'pedidos', isOngs: scr === 'ongs', isDoacoes: scr === 'doacoes', isPerfil: scr === 'perfil', isEditar: scr === 'editar', isLogin: scr === 'login', isDenuncias: scr === 'denuncias',
-      pets, petCount: pets.length, pet, requestList,
+      pets, petCount: ALL.length, pet, requestList,
+      petQ: s.petQ, onPetQ: (e) => this.setState({ petQ: e.target.value }), petFilters,
+      showPetF: s.showPetF, togglePetF: () => this.setState((st) => ({ showPetF: !st.showPetF })),
+      petFilterLabel: (() => { const n = Object.values(pf).filter(Boolean).length; return n ? `Filtros (${n})` : 'Filtros'; })(),
+      petFiltered: !!q || Object.values(pf).some(Boolean), noPets: pets.length === 0,
+      clearPetF: () => this.setState({ petQ: '', petF: {} }),
+      shownText: `${pets.length} de ${ALL.length} ${ALL.length === 1 ? 'animal' : 'animais'}`,
       busy, locate: this.locate, searchCity: this.searchCity,
       cityQuery: s.cityQuery, onCity: (e) => this.setState({ cityQuery: e.target.value }), onCityKey: (e) => { if (e.key === 'Enter') this.searchCity(); },
       locateLabel: s.ngoStatus === 'locating' ? 'Obtendo localização…' : 'Usar minha localização',
@@ -609,7 +686,7 @@ class Component extends DCLogic {
         : `Não encontramos abrigos ou ONGs a até ${MAX_KM} km de ${s.place}. Tente outra cidade.`,
       ngoCountText: `${ngoList.length} ${ngoList.length === 1 ? 'encontrada' : 'encontradas'}`,
       donIsForm: d.step === 'form', donIsPix: d.step === 'pix', donIsCard: d.step === 'card', donIsBoleto: d.step === 'boleto', donIsDone: d.step === 'done',
-      ngoOptions, needNgos: s.ngos.length === 0, findNgosLabel: busy ? 'Buscando ONGs…' : 'Encontrar ONGs perto de mim',
+      ngoOptions, needNgos: !s.ngos.some((n) => !isCatalogo(n)), findNgosLabel: busy ? 'Buscando ONGs…' : 'Encontrar ONGs perto de mim',
       amounts, methods, customAmount: d.custom,
       onCustomAmount: (e) => this.setDon({ custom: e.target.value.replace(/[^\d,.]/g, '') }),
       cantContinue: !valid, continueLabel: valid ? (s.logged ? `Continuar · ${brl(value)}` : `Entrar para doar · ${brl(value)}`) : valueProblem || 'Informe um valor',
@@ -645,7 +722,7 @@ class Component extends DCLogic {
 <p>Linha digitável:</p><p><code>${esc(boletoLine)}</code></p><p class="aviso">Documento de demonstração: este boleto não é válido para pagamento.</p><script>print()<\/script></body></html>`);
         this.say('Boleto baixado. Abra o arquivo para imprimir ou salvar em PDF.');
       },
-      card: c, brand, brandChips, cardNumberShown, cardNameShown: c.name || 'Nome do titular', cardExpShown: c.exp || 'MM/AA', cvvPh: isAmex ? '1234' : '123',
+      card: c, brand, brandChips, cardNumberShown, cardNameShown: c.name || 'Nome do titular', cardExpShown: c.exp || 'MM/AA', cvvPh: '123',
       cantPay, cardHint, hasCardHint: !!cardHint, installments, payLabel: s.donBusy ? 'Processando…' : valid ? `Pagar ${brl(value)}` : 'Pagar',
       stats: [{ value: String(adoptedCount), label: adoptedCount === 1 ? 'adoção aprovada' : 'adoções aprovadas' }, { value: String(pendingCount), label: pendingCount === 1 ? 'pedido em análise' : 'pedidos em análise' }, { value: brl(totalDonated).replace(',00', ''), label: 'doados' }],
       myPets, hasMyPets: myPets.length > 0, noMyPets: myPets.length === 0,
@@ -680,7 +757,7 @@ class Component extends DCLogic {
         } catch (err) { this.setState({ pwdBusy: false }); this.say(err.message); }
       },
       changePwdLabel: s.pwdBusy ? 'Salvando…' : 'Atualizar senha',
-      authSent: s.auth === 'sent', authOngPending: s.auth === 'ongPending', authForgot: s.auth === 'forgot', authForm: s.auth !== 'sent' && s.auth !== 'ongPending' && s.auth !== 'forgot', isSignup: s.auth === 'signup',
+      authSent: s.auth === 'sent', authOngPending: s.auth === 'ongPending', authForgot: s.auth === 'forgot', authHelp: s.auth === 'help', authForm: !['sent', 'ongPending', 'forgot', 'help'].includes(s.auth), isSignup: s.auth === 'signup',
       isOngSignup: s.auth === 'signup' && s.role === 'ong',
       authFormMax: vw >= 900 ? '50vw' : '100%', authEmail: su.email,
       authTitle: s.auth === 'signup' ? 'Crie sua conta' : 'Bem-vindo de volta',
@@ -694,7 +771,7 @@ class Component extends DCLogic {
         return { on, label, pick: () => this.setState({ role: id, authError: '' }), border: on ? '#f97316' : 'rgba(226,232,240,.8)', bg: on ? 'rgba(249,115,22,.05)' : 'rgba(255,255,255,.5)', color: on ? '#f97316' : '#64748b', shadow: on ? '0 4px 12px rgba(249,115,22,.1)' : 'none' };
       }),
       nameLabel: s.role === 'ong' ? 'Nome da ONG' : 'Nome completo', namePh: s.role === 'ong' ? 'Ex: Abrigo São Francisco' : 'Ex: João Silva',
-      pwdPh: s.auth === 'signup' ? 'Mínimo de 6 caracteres' : 'Sua senha',
+      pwdPh: s.auth === 'signup' ? 'Mínimo de 8 caracteres' : 'Sua senha',
       pwdAutocomplete: s.auth === 'signup' ? 'new-password' : 'current-password', nameAutocomplete: s.role === 'ong' ? 'organization' : 'name',
       cantAuth: !authOk || s.authBusy,
       submitBg: authOk && !s.authBusy ? '#f97316' : '#94a3b8',
@@ -724,15 +801,35 @@ class Component extends DCLogic {
           this.setState({ forgotBusy: false, forgotMsg: err.message });
         }
       },
+      // "Não lembro o e-mail": formulário que vai para o painel do administrador.
+      help: s.help, hasHelpMsg: !!s.helpMsg, helpMsg: s.helpMsg, helpDone: s.helpDone, helpForm: !s.helpDone,
+      openHelp: () => this.setState({ auth: 'help', helpMsg: '', helpDone: false }),
+      backToForgot: () => this.setState({ auth: 'forgot', helpMsg: '' }),
+      cantHelp: s.helpBusy || s.help.name.trim().length < 3 || !phoneOk(s.help.phone) || s.help.details.trim().length < 10,
+      helpBg: s.helpBusy || s.help.name.trim().length < 3 || !phoneOk(s.help.phone) || s.help.details.trim().length < 10 ? '#94a3b8' : '#f97316',
+      helpLabel: s.helpBusy ? 'Enviando…' : 'Enviar para a equipe',
+      sendHelp: async () => {
+        if (s.helpBusy) return;
+        this.setState({ helpBusy: true, helpMsg: '' });
+        try {
+          const data = await postJson('/api/senha/ajuda', s.help);
+          this.setState({ helpBusy: false, helpDone: true, helpMsg: data.message, help: { name: '', phone: '', city: '', contact: '', details: '' } });
+        } catch (err) {
+          this.setState({ helpBusy: false, helpMsg: err instanceof TypeError ? 'Sem conexão com o servidor. Tente de novo.' : err.message });
+        }
+      },
       suPwdType: s.showSuPwd ? 'text' : 'password',
       suPwdEyeIcon: s.showSuPwd ? 'visibility_off' : 'visibility',
       suPwdEyeLabel: s.showSuPwd ? 'Ocultar senha' : 'Mostrar senha',
       toggleSuPwd: () => this.setState((st) => ({ showSuPwd: !st.showSuPwd })),
       signup: su,
-      resend: () => this.say(`Link reenviado para ${su.email}`),
+      resend: () => postJson('/api/conta/reenviar-confirmacao', { email: su.email })
+        .then(() => this.say(`Se a conta ainda não foi confirmada, reenviamos o link para ${su.email}`))
+        .catch((err) => this.say(err.message)),
       rep: rp, repIsForm: rp.step === 'form', repIsDone: rp.step === 'done',
-      repTypes: REPORT_TYPES.map(([id, label, icon]) => ({ label, icon, ...chip(rp.type === id), pick: () => this.setRep({ type: id }) })),
-      repSpecies: REPORT_SPECIES.map((label) => ({ label, ...chip(rp.species === label), pick: () => this.setRep({ species: rp.species === label ? '' : label }) })),
+      repTypes: REPORT_TYPES.map(([id, label, icon]) => ({ label, icon, ...chip(rp.type.includes(id)), pick: () => this.setRep({ type: toggle(rp.type, id) }) })),
+      repHasOther: rp.type.includes('outro'),
+      repSpecies: REPORT_SPECIES.map((label) => ({ label, ...chip(rp.species.includes(label)), pick: () => this.setRep({ species: toggle(rp.species, label) }) })),
       repWhen: REPORT_WHEN.map((label) => ({ label, ...chip(rp.when === label), pick: () => this.setRep({ when: rp.when === label ? '' : label }) })),
       repDescCount: `${rp.desc.trim().length} caracteres`,
       toggleAnon: () => this.setRep({ anon: !rp.anon, contact: rp.anon && s.logged && !rp.contact ? s.profile.email : rp.contact }),
@@ -746,7 +843,7 @@ class Component extends DCLogic {
         let proto, ngoName = null;
         try {
           ({ protocol: proto, ngoName } = await postJson('/api/denuncias', {
-            type: rp.type, species: rp.species, when: rp.when, place: rp.place, description: rp.desc, anonymous: rp.anon, contact: rp.contact,
+            type: rp.type, otherReason: rp.type.includes('outro') ? rp.other : '', species: rp.species.join(', '), when: rp.when, place: rp.place, description: rp.desc, anonymous: rp.anon, contact: rp.contact,
           }));
         } catch (err) {
           // Sem err.status = falha de rede: a denúncia não chegou ao servidor.
@@ -758,7 +855,7 @@ class Component extends DCLogic {
         this.setState((st) => ({
           repBusy: false,
           rep: { ...st.rep, step: 'done', proto, ngoName },
-          reports: [{ proto, type: repTypeLabel(rp.type), species: rp.species, place: rp.place.trim(), date: today(), anon: rp.anon }, ...st.reports],
+          reports: [{ proto, type: repTypeLabel(rp.type), species: rp.species.join(', '), place: rp.place.trim(), date: today(), anon: rp.anon }, ...st.reports],
         }));
         window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
         if (s.logged) this.loadHistory();
@@ -816,11 +913,13 @@ class Component extends DCLogic {
         }),
         cardName: this.onInput('card.name'),
         cardExp: this.onInput('card.exp', (v) => { const x = v.replace(/\D/g, '').slice(0, 4); return x.length > 2 ? `${x.slice(0, 2)}/${x.slice(2)}` : x; }),
-        cardCvv: this.onInput('card.cvv', (v) => v.replace(/\D/g, '').slice(0, 4)),
+        cardCvv: this.onInput('card.cvv', (v) => v.replace(/\D/g, '').slice(0, 3)),
         cardInst: this.onInput('card.inst'),
         name: this.onInput('draft.name'), phone: this.onInput('draft.phone', maskPhone), email: this.onInput('draft.email'), city: this.onInput('draft.city'),
         pwdCur: this.onInput('pwd.cur'), pwdNext: this.onInput('pwd.next'), pwdConf: this.onInput('pwd.conf'),
-        repPlace: this.repInput('rep.place'), repDesc: this.repInput('rep.desc'), repContact: this.repInput('rep.contact', maskContact),
+        helpName: this.onInput('help.name'), helpPhone: this.onInput('help.phone', maskPhone), helpCity: this.onInput('help.city'),
+        helpContact: this.onInput('help.contact'), helpDetails: this.onInput('help.details', (v) => v.slice(0, 1000)),
+        repPlace: this.repInput('rep.place'), repOther: this.repInput('rep.other', (v) => v.slice(0, 120)), repDesc: this.repInput('rep.desc'), repContact: this.repInput('rep.contact', maskContact),
         suName: this.onInput('signup.name'), suEmail: this.onInput('signup.email'), suPwd: this.onInput('signup.pwd'),
         suPhone: this.onInput('signup.phone', maskPhone), suCity: this.onInput('signup.city'), suAddress: this.onInput('signup.address'),
         suCnpj: this.onInput('signup.cnpj', (v) => v.replace(/\D/g, '').slice(0, 14).replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2')),
@@ -828,3 +927,5 @@ class Component extends DCLogic {
     };
   }
 }
+return Component;
+};

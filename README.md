@@ -228,4 +228,6 @@ Nesse modo os dados vão para `data/db.json`, as fotos para `data/uploads/` e os
 curl localhost:3100/api/saude
 ```
 
-A resposta precisa ter `"banco":"file"`. Não há testes automatizados.
+A resposta precisa ter `"banco":"file"`.
+
+Teste automático: `npm test`. Ele confere o login pelo Supabase Auth com respostas simuladas (sem chamar o Supabase) e depois sobe o servidor em modo arquivo para testar exclusão de pet com pedido, doação só com login, troca de senha, denúncia com vários tipos e "Outro", pedido "não lembro o e-mail" e troca de senha pelo administrador. Usa uma pasta temporária (variável `DATA_DIR`), então não mexe no seu `data/`, e apaga essa pasta no fim.
