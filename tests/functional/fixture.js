@@ -8,6 +8,9 @@ const crypto = require('crypto');
 const ONG_EMAIL = 'ong.aprovada@teste.local';
 const ONG_PASSWORD = 'senha-ong-123';
 const ONG_ID = '11111111-1111-4111-8111-111111111111';
+const ADMIN_EMAIL = 'admin.funcional@teste.local';
+const ADMIN_PASSWORD = 'senha-admin-123';
+const ADMIN_ID = '33333333-3333-4333-8333-333333333333';
 
 const hash = (password) => {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -28,7 +31,8 @@ function createFixture() {
       phone: '(11)91234-5678', cnpj: '', city: 'São Paulo', address: 'Rua das Flores, 10', about: 'ONG de teste.',
       status: 'approved', latitude: -23.55, longitude: -46.63, passwordHash: hash(ONG_PASSWORD),
     }],
-    users: [], user_sessions: [], admins: [], admin_sessions: [], ngo_sessions: [],
+    users: [], user_sessions: [], ngo_sessions: [], admin_sessions: [],
+    admins: [{ id: ADMIN_ID, name: 'Admin Funcional', email: ADMIN_EMAIL, passwordHash: hash(ADMIN_PASSWORD), createdAt: new Date().toISOString() }],
     reports: [], pets: [
       pet('22222222-2222-4222-8222-222222222201', { name: 'Rex', species: 'Cachorro', sex: 'Macho', size: 'Grande', ageMonths: 24, breed: 'Vira-lata' }),
       pet('22222222-2222-4222-8222-222222222202', { name: 'Mia', species: 'Gato', sex: 'Fêmea', size: 'Pequeno', ageMonths: 6, neutered: true }),
@@ -39,7 +43,7 @@ function createFixture() {
     adoption_requests: [], donations: [],
   };
   fs.writeFileSync(path.join(dataDir, 'db.json'), JSON.stringify(db, null, 2));
-  return { dataDir, ONG_EMAIL, ONG_PASSWORD, ONG_ID };
+  return { dataDir, ONG_EMAIL, ONG_PASSWORD, ONG_ID, ADMIN_EMAIL, ADMIN_PASSWORD };
 }
 
-module.exports = { createFixture, ONG_EMAIL, ONG_PASSWORD, ONG_ID };
+module.exports = { createFixture, ONG_EMAIL, ONG_PASSWORD, ONG_ID, ADMIN_EMAIL, ADMIN_PASSWORD };

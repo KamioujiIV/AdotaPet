@@ -78,12 +78,14 @@ function render() {
   requests.forEach((r) => { counts[r.status]++; });
   document.querySelectorAll('[data-count]').forEach((c) => { c.textContent = counts[c.dataset.count]; });
 
-  const isAdmins = filter === 'admins', isContas = filter === 'contas';
+  const isAdmins = filter === 'admins', isContas = filter === 'contas', isAtuar = filter === 'atuar';
   $('#admins').hidden = !isAdmins;
   $('#contas').hidden = !isContas;
-  $('#list').hidden = isAdmins || isContas;
+  $('#atuar').hidden = !isAtuar;
+  $('#list').hidden = isAdmins || isContas || isAtuar;
   if (isAdmins) return loadAdmins();
   if (isContas) return loadHelp();
+  if (isAtuar) return loadOngs();
 
   const list = requests.filter((r) => r.status === filter);
   const box = $('#list');
@@ -270,6 +272,48 @@ $('#pwd-form').addEventListener('submit', async (e) => {
   } catch (err) { showError(form, err.message); } finally { btn.disabled = false; }
 });
 
+// ---------- acessar plataformas ----------
+
+async function loadOngs() {
+  const box = $('#atuar'), select = $('#atuar-select');
+  showError(box, '');
+  try {
+    const { ongs } = await api('/admin/ongs-aprovadas');
+    select.replaceChildren(
+      el('option', { value: '' }, 'Escolha uma ONG'),
+      ...ongs.map((o) => el('option', { value: o.id }, o.city ? `${o.name} — ${o.city}` : o.name)));
+    $('#atuar-vazio').hidden = ongs.length > 0;
+    $('#atuar-ong').hidden = ongs.length === 0;
+    $('#atuar-ong-btn').disabled = true;
+  } catch (err) { showError(box, err.message); }
+}
+
+async function atuarComoPessoa() {
+  const btn = $('#atuar-pessoa');
+  btn.disabled = true; showError($('#atuar'), '');
+  try {
+    const { redirect } = await api('/admin/atuar/pessoa', { method: 'POST' });
+    window.location.href = redirect || '/';
+  } catch (err) {
+    showError($('#atuar'), err.message);
+    btn.disabled = false;
+  }
+}
+
+async function atuarComoOng() {
+  const btn = $('#atuar-ong-btn');
+  const ngoId = $('#atuar-select').value;
+  if (!ngoId) return;
+  btn.disabled = true; showError($('#atuar'), '');
+  try {
+    const { redirect } = await api('/admin/atuar/ong', { body: { ngoId } });
+    window.location.href = redirect || '/ong.html';
+  } catch (err) {
+    showError($('#atuar'), err.message);
+    btn.disabled = !$('#atuar-select').value;
+  }
+}
+
 // ---------- eventos ----------
 
 $('#login-form').addEventListener('submit', async (e) => {
@@ -326,6 +370,10 @@ $('#admin-form').addEventListener('submit', async (e) => {
     loadAdmins();
   } catch (err) { showError(form, err.message); } finally { btn.disabled = false; }
 });
+
+$('#atuar-pessoa').addEventListener('click', atuarComoPessoa);
+$('#atuar-select').addEventListener('change', (e) => { $('#atuar-ong-btn').disabled = !e.currentTarget.value; });
+$('#atuar-ong-btn').addEventListener('click', atuarComoOng);
 
 api('/admin/me').then(({ admin }) => (admin ? showPanel(admin) : showLogin())).catch(() => showLogin());
 

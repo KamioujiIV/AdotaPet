@@ -58,6 +58,7 @@
       <button type="button" role="tab" data-filter="rejected" aria-selected="false">Recusadas <span class="count" data-count="rejected">0</span></button>
       <button type="button" role="tab" data-filter="admins" aria-selected="false">Administradores</button>
       <button type="button" role="tab" data-filter="contas" aria-selected="false">Contas e senhas <span class="count" id="help-count">0</span></button>
+      <button type="button" role="tab" data-filter="atuar" aria-selected="false">Acessar plataformas</button>
     </div>
 
     <div id="list" class="list" aria-live="polite"></div>
@@ -113,6 +114,27 @@
           <h2>Pedidos de quem não lembra o e-mail</h2>
           <p class="muted small">Enviados pelo "Não lembro o e-mail" da tela de login. Ligue para a pessoa, encontre a conta ao lado e troque a senha.</p>
           <ul id="help-list" class="plain"></ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="atuar" hidden>
+      <div class="card">
+        <h2>Acessar plataformas</h2>
+        <p class="muted small">Cada entrada fica registrada. Ao atuar como ONG, você age em nome dela.</p>
+        <p class="error" role="alert" hidden></p>
+
+        <h3>Pessoa</h3>
+        <p class="muted small">Abre o site como uma pessoa comum, para conferir a experiência de quem adota e doa.</p>
+        <button type="button" id="atuar-pessoa" class="btn primary">Entrar como pessoa</button>
+
+        <h3>ONG</h3>
+        <p id="atuar-vazio" class="muted small" hidden>Nenhuma ONG aprovada ainda.</p>
+        <div id="atuar-ong" hidden>
+          <label>ONG
+            <select id="atuar-select"></select>
+          </label>
+          <button type="button" id="atuar-ong-btn" class="btn primary" disabled>Entrar no painel desta ONG</button>
         </div>
       </div>
     </div>
