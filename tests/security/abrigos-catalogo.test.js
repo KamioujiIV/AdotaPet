@@ -27,3 +27,18 @@ test('GET /api/abrigos inclui ONG do catálogo como origem catalogo, sem campos 
     await servidor.parar();
   }
 });
+
+test('GET /api/abrigos devolve redes https no item do catálogo (Quero Adotar, Criciúma)', async () => {
+  const servidor = await iniciarServidor();
+  try {
+    const res = await pedir(servidor, 'GET', '/api/abrigos?lat=-28.6789941&lng=-49.3695627&raio=50000');
+    assert.equal(res.status, 200, res.texto);
+    const item = res.json.places.find((p) => p.origem === 'catalogo' && p.name === 'Quero Adotar');
+    assert.ok(item, 'Quero Adotar deveria estar perto de Criciúma');
+    const insta = item.redes.find((r) => r.tipo === 'instagram');
+    assert.ok(insta, 'deveria haver rede instagram');
+    assert.equal(new URL(insta.url).protocol, 'https:');
+  } finally {
+    await servidor.parar();
+  }
+});

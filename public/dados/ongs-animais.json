@@ -2,13 +2,13 @@
   "titulo": "ONGs de Animais do Brasil — Dataset Único",
   "descricao": "Compilação final e deduplicada de todas as ONGs de proteção/conservação animal do dataset do projeto (recorte temático \"animais\").",
   "gerado_em": "2026-11-18",
-  "total": 88,
+  "total": 89,
   "por_regiao": {
     "Centro-Oeste": 5,
     "Nordeste": 60,
     "Sudeste": 12,
     "Norte": 3,
-    "Sul": 8
+    "Sul": 9
   },
   "por_estado": {
     "DF": 1,
@@ -29,7 +29,7 @@
     "RJ": 5,
     "PR": 1,
     "RS": 3,
-    "SC": 4
+    "SC": 5
   },
   "fontes_de_dados": "ongs_animais.json (tag animais) + websearch por região + animais_nordeste.json + ongs_brasil.json (candidatas temáticas), deduplicadas por nome+UF e site.",
   "schema_campos": "regiao, nome, sigla, estado, cidade, areas_atuacao[], site, cnpj, fundacao_ano, descricao, fontes[]",
@@ -1729,6 +1729,33 @@
         "https://portalmenina.com.br/ong-viva-bicho-promove-feira-de-adocao-em-balneario-camboriu/"
       ],
       "regiao": "Sul"
+    },
+    {
+      "nome": "Quero Adotar",
+      "sigla": null,
+      "estado": "SC",
+      "cidade": "Criciúma",
+      "areas_atuacao": [
+        "animais"
+      ],
+      "site": null,
+      "cnpj": null,
+      "fundacao_ano": null,
+      "descricao": "ONG de Criciúma (SC) que resgata animais e faz feiras de adoção; citada em reportagens do NSC Total. NÃO VERIFICADO: sem site e sem CNPJ confirmados.",
+      "fontes": [
+        "https://www.nsctotal.com.br/?p=7925445"
+      ],
+      "regiao": "Sul",
+      "redes": [
+        {
+          "tipo": "instagram",
+          "url": "https://www.instagram.com/quero.adotar/"
+        },
+        {
+          "tipo": "whatsapp",
+          "url": "https://wa.me/5548991832252"
+        }
+      ]
     }
   ]
 }

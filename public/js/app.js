@@ -106,15 +106,30 @@ const OVERPASS = ['https://overpass-api.de/api/interpreter'];
 const SHELTER_NAME = 'animal|anima|pet|bicho|patas|patinha|focinho|c[aã]o|c[aã]es|gato|protetor|prote[cç][aã]o|abrigo|resgate|canil|gatil';
 const timeoutSignal = (ms) => { const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal; };
 const withDist = (pos, list) => {
+  // Duplicata = mesmo nome no mesmo ponto (arredondado a ~10 m). Mesmo nome em lugares diferentes continua aparecendo.
   const seen = new Set();
+  const chave = (n) => `${String(n.name || '').toLowerCase()}|${Number(n.lat).toFixed(4)}|${Number(n.lng).toFixed(4)}`;
   return list.map((n) => ({ ...n, dist: km(pos, n) }))
-    .filter((n) => n.dist <= MAX_KM && !seen.has(n.name.toLowerCase()) && seen.add(n.name.toLowerCase()))
+    .filter((n) => n.dist <= MAX_KM && !seen.has(chave(n)) && seen.add(chave(n)))
     .sort((a, b) => a.dist - b.dist);
 };
 // ONG do catálogo de referência: não cadastrada no AdotaPet, localização aproximada. Sem origem vale como cadastrada.
 const isCatalogo = (n) => n.origem === 'catalogo';
 // Site vem de fonte externa: só http(s) vira link.
 const safeHttpUrl = (u) => { try { const x = new URL(String(u || '')); return x.protocol === 'http:' || x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+// Redes sociais da ONG (campo `redes` da API): só https e tipos conhecidos. Ícone = círculo com letra, sem imagem externa.
+const REDES = new Map([
+  ['instagram', { label: 'Instagram', letra: 'IG', cor: '#E1306C' }],
+  ['facebook', { label: 'Facebook', letra: 'f', cor: '#1877F2' }],
+  ['whatsapp', { label: 'WhatsApp', letra: 'WA', cor: '#25D366' }],
+  ['youtube', { label: 'YouTube', letra: 'YT', cor: '#FF0000' }],
+  ['tiktok', { label: 'TikTok', letra: 'TT', cor: '#000000' }],
+]);
+const httpsOnlyUrl = (u) => { try { const x = new URL(String(u || '')); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
+const redesIcons = (n) => (Array.isArray(n.redes) ? n.redes : []).flatMap((r) => {
+  const meta = REDES.get(String(r?.tipo || '').toLowerCase()), url = httpsOnlyUrl(r?.url);
+  return meta && url ? [{ ...meta, url, aria: `${meta.label} de ${String(n.name || '')}` }] : [];
+});
 
 // 1) ONGs cadastradas no Supabase (via servidor). 2) OpenStreetMap, se não houver servidor ou nenhuma ONG cadastrada por perto.
 async function fetchSupabase(pos) {
@@ -496,9 +511,9 @@ class Component extends DCLogic {
       return { on, label: `Até ${r} km`, pick: () => this.setState({ radius: r }), bg: on ? '#f97316' : '#fff', color: on ? '#fff' : '#111', border: on ? '#f97316' : '#ddd' };
     });
     const ngoList = s.ngos.filter((n) => n.dist <= s.radius).map((n, i) => {
-      const catalogo = isCatalogo(n), phone = String(n.phone || ''), site = catalogo ? safeHttpUrl(n.site) : '';
+      const catalogo = isCatalogo(n), phone = String(n.phone || ''), site = catalogo ? safeHttpUrl(n.site) : '', redes = redesIcons(n);
       return {
-        ...n, phone, catalogo, siteUrl: site, hasSite: !!site, canDonate: !catalogo,
+        ...n, phone, catalogo, siteUrl: site, hasSite: !!site, canDonate: !catalogo, redesIcons: redes, hasRedes: redes.length > 0,
         distText: fmtKm(n.dist), nearest: i === 0 && !n.catalogo, border: i === 0 && !n.catalogo ? '2px solid #f97316' : '1px solid #ececec',
         addressText: n.address || 'Endereço não informado', hasPhone: !!phone, tel: `tel:${phone.replace(/[^\d+]/g, '')}`,
         mapsUrl: `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`,

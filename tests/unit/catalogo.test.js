@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { nearbyCatalog } = require('../../lib/catalogo');
+const { nearbyCatalog, sanitizaRedes } = require('../../lib/catalogo');
 const { distanceKm } = require('../../lib/geo');
 
 const RAIZ = path.join(__dirname, '..', '..');
@@ -34,7 +34,7 @@ test('(b) registro sem coordenada é ignorado sem erro', () => {
 test('(c) contrato do lugar do catálogo é exato', () => {
   const [p] = nearbyCatalog(BRASILIA.lat, BRASILIA.lng, 50).filter((x) => x.id === 'cat/0');
   assert.ok(p, 'cat/0 (ProAnima, Brasília) deve estar no raio');
-  assert.deepEqual(Object.keys(p).sort(), ['address', 'aproximada', 'email', 'id', 'lat', 'lng', 'name', 'ngoId', 'origem', 'phone', 'site']);
+  assert.deepEqual(Object.keys(p).sort(), ['address', 'aproximada', 'email', 'id', 'lat', 'lng', 'name', 'ngoId', 'origem', 'phone', 'redes', 'site']);
   assert.equal(p.id, 'cat/0');
   assert.equal(p.ngoId, null);
   assert.equal(p.name, ongs[0].nome);
@@ -57,4 +57,28 @@ test('(d) cidades-coords.json cobre todas as cidades do catálogo', () => {
     assert.ok(c, `sem coordenadas para ${par}`);
     assert.ok(Number.isFinite(c.lat) && Number.isFinite(c.lng), `coordenadas inválidas para ${par}`);
   }
+});
+
+test('(e) redes com tipo inválido ou url não https são removidas', () => {
+  const entrada = [
+    { tipo: 'instagram', url: 'https://www.instagram.com/ong/' },
+    { tipo: 'twitter', url: 'https://twitter.com/ong' },
+    { tipo: 'facebook', url: 'http://www.facebook.com/ong' },
+    { tipo: 'youtube', url: 'javascript:alert(1)' },
+    { tipo: 'tiktok', url: 'não é url' },
+    { tipo: 'whatsapp', url: 42 },
+    { tipo: 'whatsapp' },
+    null,
+    'texto',
+  ];
+  assert.deepEqual(sanitizaRedes(entrada), [{ tipo: 'instagram', url: 'https://www.instagram.com/ong/' }]);
+  assert.deepEqual(sanitizaRedes(undefined), []);
+  assert.deepEqual(sanitizaRedes('instagram'), []);
+});
+
+test('(f) lugar sem redes devolve redes vazia', () => {
+  const [p] = nearbyCatalog(BRASILIA.lat, BRASILIA.lng, 50).filter((x) => x.id === 'cat/0');
+  assert.ok(p, 'cat/0 deve estar no raio');
+  assert.ok(!ongs[0].redes, 'ProAnima não tem redes no catálogo');
+  assert.deepEqual(p.redes, []);
 });

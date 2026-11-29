@@ -90,13 +90,13 @@ app.get('/api/abrigos', async (req, res) => {
   // ONGs aprovadas pelo administrador + ONGs da tabela `ngos` do Supabase (se configurado).
   const places = [];
   try {
-    places.push(...(await nearbyApproved(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false })));
+    places.push(...(await nearbyApproved(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false, redes: [] })));
   } catch (err) {
     console.error('[abrigos] ONGs aprovadas:', err.message);
   }
   if (SUPABASE_URL && SUPABASE_KEY) {
     try {
-      places.push(...(await searchSupabase(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false })));
+      places.push(...(await searchSupabase(lat, lng, radiusKm)).map((p) => ({ ...p, origem: 'adotapet', aproximada: false, redes: [] })));
     } catch (err) {
       console.error('[abrigos]', err.message);
       if (!places.length) return res.status(502).json({ error: 'Falha ao consultar o Supabase' });
